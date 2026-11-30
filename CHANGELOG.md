@@ -4,6 +4,18 @@ All notable changes to EcoDB are documented here. Format based on [Keep a Change
 
 **Version numbering (from 1.4.0).** EcoDB has one version: `api/version.py`, the same as the `ecodb-api` image tag, what `/health` reports and the release tag. It follows the public `v1.x` releases. Up to 1.3.2 the `ecodb-api` image carried its own internal tag (`0.2x`; production ran `0.25.0`), separate from the releases; from 1.4.0 they are one number. Raise the version with `scripts/subir_version.py`; when a `## [X.Y.Z]` section reaches `main`, CI publishes the release.
 
+## [1.4.1] — 2026-12-01
+
+### Security
+- **Pillow 13 in the api, cell and worker** (it was 12.3 there; the embeddings service already had it). docling moves from 2.120.3 to 2.142.1, the first release that allows Pillow 13, with docling-core 2.108.0, doclang 0.10.1, docling-parse 7.28.0 and docling-ibm-models 4.0.5 pinned. With Pillow 13 the TIFF advisories (GHSA-wqgw-9xfh-qf2g, GHSA-xcvg-w56q-r89m) are fixed upstream, so the start-up guard no longer removes TIFF; FlashPix stays removed.
+
+### Changed
+- **docling 2.142.1 and HTML**: bold text in an HTML document comes out glued to the next word in the markdown (`el**domingo**`). Search is unaffected (the text index splits it). No HTML document is stored today; Markdown and plain text never go through docling, and the 31 docx and the PDF read the same or better (measured on all stored documents, old image against new).
+
+### Maintenance
+- Dead code found by `vulture` at 60 % removed, and the CI now blocks at 60 % with a reviewed allow-list.
+- Runbook: `TELEGRAM_BOT_TOKEN` added to «What to keep», with a test that ties the table to `restore.sh`.
+
 ## [1.4.0] — 2026-11-24
 
 Everything on `main` since 1.3.2 (July to November 2026), grouped by area.

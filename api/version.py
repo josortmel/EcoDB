@@ -8,4 +8,4 @@ It follows the public v1.x releases (Pepe, 23-nov: «we have been on 1.3 for a l
 its own internal tag (0.2x; production ran 0.25.0); from 1.4.0 image, /health and release share one number.
 """
 
-__version__ = "1.4.0"
+__version__ = "1.4.1"
