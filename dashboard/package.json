@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "electron": "electron .",
     "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "package": "npm run build && electron-builder --win --publish never",
     "package:dir": "npm run build && electron-builder --dir --publish never"
   },
