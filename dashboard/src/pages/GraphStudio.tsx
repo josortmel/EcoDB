@@ -166,6 +166,7 @@ export function GraphStudio() {
       nodeHot: read('--node-hot', '#ff7a3c'),
       text: read('--screen-text', 'rgba(240,236,228,0.85)'),
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- theme no se lee aquí dentro, pero las variables CSS que se leen cambian con él: sin theme en la lista, los colores se quedarían los del tema de antes
   }, [theme]);
 
   const wrapRef = useRef<HTMLDivElement>(null);

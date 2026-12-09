@@ -135,6 +135,12 @@ jobs:
         if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
         run: npm run format:check
 
+      # eslint 10.14.0 + typescript-eslint and the two classic react-hooks rules (dashboard/eslint.config.mjs).
+      # --max-warnings 0: a new warning is red too, so nothing piles up silently.
+      - name: Lint (eslint)
+        if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
+        run: npm run lint
+
       # A green run has to say how many tests it ran: fewer than MIN_TESTS is red, so «no test files found» or a
       # filter that skips most of them can never pass as green.
       - name: Tests (vitest)
