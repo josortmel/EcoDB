@@ -44,22 +44,12 @@ const EVENTS: Record<SseEventName, EventConfig> = {
   // an open detail panel + its chunks so it doesn't go stale after the SSE event.
   document_indexed: {
     policy: 'batch',
-    keys: [
-      ['stats', 'memories'],
-      ['inbox', 'summary'],
-      ['documents'],
-      ['document'],
-    ],
+    keys: [['stats', 'memories'], ['inbox', 'summary'], ['documents'], ['document']],
   },
   document_failed: { policy: 'batch', keys: [['inbox', 'summary'], ['documents'], ['document']] },
   duplicate_detected: {
     policy: 'batch',
-    keys: [
-      ['inbox', 'summary'],
-      ['stats', 'knowledge'],
-      ['documents'],
-      ['document'],
-    ],
+    keys: [['inbox', 'summary'], ['stats', 'knowledge'], ['documents'], ['document']],
   },
   search_completed: { policy: 'debounce', keys: [['stats', 'search']] },
   contradiction_detected: { policy: 'immediate', keys: [['inbox', 'summary']] },
@@ -84,10 +74,22 @@ const EVENTS: Record<SseEventName, EventConfig> = {
     ],
   },
   // Failures matter now — surface immediately in telemetry + health.
-  'cell.run.failed': { policy: 'immediate', keys: [['ma', 'cell-runs'], ['ma', 'cell-health']] },
+  'cell.run.failed': {
+    policy: 'immediate',
+    keys: [
+      ['ma', 'cell-runs'],
+      ['ma', 'cell-health'],
+    ],
+  },
   // Consolidation creates clusters in bursts → debounce; refreshes the cluster
   // list and the briefing's pending_clusters.
-  'cluster.created': { policy: 'debounce', keys: [['ma', 'clusters'], ['ma', 'briefing']] },
+  'cluster.created': {
+    policy: 'debounce',
+    keys: [
+      ['ma', 'clusters'],
+      ['ma', 'briefing'],
+    ],
+  },
   // A new foresight changes what the briefing shows — immediate, low-freq.
   'foresight.triggered': { policy: 'immediate', keys: [['ma', 'briefing']] },
 };

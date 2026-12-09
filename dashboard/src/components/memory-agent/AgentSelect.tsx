@@ -29,7 +29,12 @@ export function AgentSelect({ agent, onAgentChange }: { agent?: string; onAgentC
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="rounded-[7px] px-2.5 py-1.5 font-mono text-[11px] text-ink-1 outline-none"
-        style={{ background: 'var(--inset)', boxShadow: focused ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)' : 'inset 0 0 0 1px var(--card-hairline)' }}
+        style={{
+          background: 'var(--inset)',
+          boxShadow: focused
+            ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)'
+            : 'inset 0 0 0 1px var(--card-hairline)',
+        }}
       >
         <option value="" disabled>
           {t('ma.agentSelect.placeholder')}

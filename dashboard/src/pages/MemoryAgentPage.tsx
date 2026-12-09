@@ -144,7 +144,10 @@ export function MemoryAgentPage() {
     <div className="flex h-full min-h-0 flex-col gap-4">
       <header className="flex flex-col gap-1">
         <div className="flex items-center gap-2.5">
-          <span className="h-[10px] w-[10px] rounded-full" style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }} />
+          <span
+            className="h-[10px] w-[10px] rounded-full"
+            style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }}
+          />
           <h1 className="font-body text-[20px] font-semibold text-ink-1">{t('ma.title')}</h1>
         </div>
         <p className="text-[12.5px] text-ink-3">{t('ma.subtitle')}</p>
@@ -163,7 +166,13 @@ export function MemoryAgentPage() {
         ))}
       </div>
 
-      <div role="tabpanel" id={`ma-panel-${tab}`} aria-labelledby={`ma-tabbtn-${tab}`} tabIndex={0} className="min-h-0 flex-1 outline-none">
+      <div
+        role="tabpanel"
+        id={`ma-panel-${tab}`}
+        aria-labelledby={`ma-tabbtn-${tab}`}
+        tabIndex={0}
+        className="min-h-0 flex-1 outline-none"
+      >
         {content}
       </div>
     </div>

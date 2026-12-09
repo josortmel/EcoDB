@@ -3,12 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Panel, PanelState } from './Panel';
 import { useToastStore } from '../stores/toast';
 import { asArray } from '../lib/asArray';
-import {
-  useStopEntities,
-  useCreateStopEntity,
-  useDeleteStopEntity,
-  type StopEntity,
-} from '../hooks/settings';
+import { useStopEntities, useCreateStopEntity, useDeleteStopEntity, type StopEntity } from '../hooks/settings';
 
 const ACCENT = 'var(--sec-settings)';
 
@@ -137,7 +132,10 @@ export function StopEntitiesPanel() {
       >
         <div className="flex max-h-[240px] flex-col overflow-y-auto">
           {asArray<StopEntity>(q.data).map((en) => (
-            <div key={en.id} className="flex items-center gap-3 border-b border-[var(--card-hairline)] py-2.5 last:border-0">
+            <div
+              key={en.id}
+              className="flex items-center gap-3 border-b border-[var(--card-hairline)] py-2.5 last:border-0"
+            >
               <span className="flex-1 truncate font-mono text-[12.5px] text-ink-1">{en.name}</span>
               {en.reason && <span className="flex-none truncate font-mono text-[10.5px] text-ink-3">{en.reason}</span>}
               <RowBtn onClick={() => onDelete(en.id)} danger disabled={del.isPending}>

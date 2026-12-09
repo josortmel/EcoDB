@@ -2,7 +2,17 @@
 // GraphStudio.tsx in FB-GRAPH4 so the page stays small).
 
 export type NodeId = number | string;
-export type GNode = { id: NodeId; name: string; type?: string | null; degree: number; x?: number; y?: number; fx?: number; fy?: number; hot?: boolean };
+export type GNode = {
+  id: NodeId;
+  name: string;
+  type?: string | null;
+  degree: number;
+  x?: number;
+  y?: number;
+  fx?: number;
+  fy?: number;
+  hot?: boolean;
+};
 export type GLink = { source: NodeId | GNode; target: NodeId | GNode; predicate: string };
 
 // react-force-graph's imperative handle (only the methods we use).

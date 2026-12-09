@@ -32,7 +32,12 @@ export async function searchNodes(q: string, limit = 8): Promise<NodeMatch[]> {
 export function useMergeEntities() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: { source_node_id: number; target_node_id: number; reason?: string; keep_as_alias?: boolean }) => {
+    mutationFn: (body: {
+      source_node_id: number;
+      target_node_id: number;
+      reason?: string;
+      keep_as_alias?: boolean;
+    }) => {
       assertNodeId(body.source_node_id);
       assertNodeId(body.target_node_id);
       return apiPost<unknown>('/admin/merge-entities', body);

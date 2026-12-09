@@ -10,7 +10,18 @@ import { useToastStore } from '../stores/toast';
 import { useAuthMe } from '../hooks/auth';
 import { useGraphSubgraph, useGraphAll } from '../hooks/graph';
 import { useMergeEntities } from '../hooks/ontology';
-import { colorFor, FALLBACK, nodeRadius, endId, linkKey, TAU, type GNode, type GLink, type NodeId, type FgHandle } from '../components/graph/graphTypes';
+import {
+  colorFor,
+  FALLBACK,
+  nodeRadius,
+  endId,
+  linkKey,
+  TAU,
+  type GNode,
+  type GLink,
+  type NodeId,
+  type FgHandle,
+} from '../components/graph/graphTypes';
 import { drawNode } from '../components/graph/drawNode';
 import { GraphContextMenu } from '../components/graph/ContextMenu';
 import { MergeConfirmModal } from '../components/graph/MergeConfirmModal';
@@ -20,11 +31,22 @@ import type { SubgraphResponse } from '../types/api';
 const ACCENT = 'var(--sec-graph)'; // §2.9 graph #4E9E6A
 const DEFAULT_CENTER = 'EcoDB';
 
-function Inspector({ node, relations, onClose }: { node: GNode; relations: { predicate: string; other: string }[]; onClose: () => void }) {
+function Inspector({
+  node,
+  relations,
+  onClose,
+}: {
+  node: GNode;
+  relations: { predicate: string; other: string }[];
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const color = node.hot ? 'var(--node-hot)' : colorFor(node.type);
   const Cell = ({ k, v }: { k: string; v: string }) => (
-    <div className="rounded-md p-2.5" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+    <div
+      className="rounded-md p-2.5"
+      style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+    >
       <div className="truncate font-mono text-[12.5px] text-ink-1">{v}</div>
       <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{k}</div>
     </div>
@@ -35,14 +57,28 @@ function Inspector({ node, relations, onClose }: { node: GNode; relations: { pre
       <GlassCard className="flex h-full flex-col p-[18px]">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color }}>
-              <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: color, boxShadow: `0 0 8px ${color}` }} />
+            <div
+              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]"
+              style={{ color }}
+            >
+              <span
+                className="h-[7px] w-[7px] flex-none rounded-full"
+                style={{ background: color, boxShadow: `0 0 8px ${color}` }}
+              />
               {node.type || t('gph.untyped')}
             </div>
             <div className="mt-2 break-words text-[16px] font-semibold leading-tight text-ink-1">{node.name}</div>
           </div>
-          <button type="button" onClick={onClose} aria-label={t('gph.inspector.close')} className="grid h-[28px] w-[28px] flex-none place-items-center rounded-md text-ink-2 transition-colors hover:text-ink-1" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={14} height={14}><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t('gph.inspector.close')}
+            className="grid h-[28px] w-[28px] flex-none place-items-center rounded-md text-ink-2 transition-colors hover:text-ink-1"
+            style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={14} height={14}>
+              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
 
@@ -53,14 +89,25 @@ function Inspector({ node, relations, onClose }: { node: GNode; relations: { pre
         </div>
 
         <div className="mt-4 min-h-0 flex-1 overflow-y-auto">
-          <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">{t('gph.inspector.relations')}</div>
+          <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">
+            {t('gph.inspector.relations')}
+          </div>
           {relations.length === 0 ? (
             <div className="font-mono text-[11.5px] text-ink-3">{t('gph.inspector.noRelations')}</div>
           ) : (
             <div className="flex flex-col gap-1.5">
               {relations.map((rel, i) => (
-                <div key={`${rel.predicate}-${rel.other}-${i}`} className="flex items-center gap-2 rounded-md px-2.5 py-1.5" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
-                  <span className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[9.5px] text-ink-2" style={{ background: 'var(--card-bg)' }}>{rel.predicate}</span>
+                <div
+                  key={`${rel.predicate}-${rel.other}-${i}`}
+                  className="flex items-center gap-2 rounded-md px-2.5 py-1.5"
+                  style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                >
+                  <span
+                    className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[9.5px] text-ink-2"
+                    style={{ background: 'var(--card-bg)' }}
+                  >
+                    {rel.predicate}
+                  </span>
                   <span className="truncate text-[11.5px] text-ink-1">{rel.other}</span>
                 </div>
               ))}
@@ -73,7 +120,14 @@ function Inspector({ node, relations, onClose }: { node: GNode; relations: { pre
 }
 
 function Overlay({ children }: { children: React.ReactNode }) {
-  return <div className="absolute inset-0 grid place-items-center font-mono text-[12.5px]" style={{ color: 'var(--screen-text)' }}>{children}</div>;
+  return (
+    <div
+      className="absolute inset-0 grid place-items-center font-mono text-[12.5px]"
+      style={{ color: 'var(--screen-text)' }}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function GraphStudio() {
@@ -156,8 +210,18 @@ export function GraphStudio() {
   // Base subgraph → fresh GNode/GLink objects (cloned so react-force-graph's
   // in-place mutation never touches the query cache).
   const baseData = useMemo(() => {
-    const nodes: GNode[] = asArray<GNode>(q.data?.nodes).map((n) => ({ id: n.id, name: n.name, type: n.type, degree: n.degree, hot: n.name === center }));
-    const links: GLink[] = asArray<GLink>(q.data?.edges).map((e) => ({ source: endId(e.source), target: endId(e.target), predicate: e.predicate }));
+    const nodes: GNode[] = asArray<GNode>(q.data?.nodes).map((n) => ({
+      id: n.id,
+      name: n.name,
+      type: n.type,
+      degree: n.degree,
+      hot: n.name === center,
+    }));
+    const links: GLink[] = asArray<GLink>(q.data?.edges).map((e) => ({
+      source: endId(e.source),
+      target: endId(e.target),
+      predicate: e.predicate,
+    }));
     return { nodes, links };
   }, [q.data, center]);
 
@@ -194,14 +258,23 @@ export function GraphStudio() {
   // Truncation differs by mode: subgraph reports `truncated`; /graph/all is capped
   // when node_count exceeds the page (with FULL_LIMIT 2000 vs 1414, it won't be).
   const truncated = full ? (allQ.data ? allQ.data.node_count > allQ.data.nodes.length : false) : subQ.data?.truncated;
-  const shownCount = full ? allQ.data?.nodes.length ?? data.nodes.length : subQ.data?.shown_nodes ?? data.nodes.length;
-  const totalCount: number | string = full ? allQ.data?.node_count ?? '—' : subQ.data?.total_nodes ?? '—';
+  const shownCount = full
+    ? (allQ.data?.nodes.length ?? data.nodes.length)
+    : (subQ.data?.shown_nodes ?? data.nodes.length);
+  const totalCount: number | string = full ? (allQ.data?.node_count ?? '—') : (subQ.data?.total_nodes ?? '—');
   const selId = selected?.id;
 
   // Memoized per-node paint (AU-1) — only re-created when the reactive draw inputs
   // change, so ForceGraph isn't handed a fresh callback every render.
   const nodeCanvasObject = useCallback(
-    (n: object, ctx: CanvasRenderingContext2D, globalScale: number) => drawNode(n as GNode, ctx, globalScale, { palette, selectedIds, selId, nodeSize: tune.nodeSize, labelZoom: tune.labelZoom }),
+    (n: object, ctx: CanvasRenderingContext2D, globalScale: number) =>
+      drawNode(n as GNode, ctx, globalScale, {
+        palette,
+        selectedIds,
+        selId,
+        nodeSize: tune.nodeSize,
+        labelZoom: tune.labelZoom,
+      }),
     [palette, selectedIds, selId, tune.nodeSize, tune.labelZoom],
   );
 
@@ -276,8 +349,17 @@ export function GraphStudio() {
     setExpanding(true);
     try {
       const sub = await apiGet<SubgraphResponse>(`/graph/subgraph?center=${encodeURIComponent(node.name)}&depth=1`);
-      const newNodes: GNode[] = asArray<GNode>(sub.nodes).map((n) => ({ id: n.id, name: n.name, type: n.type, degree: n.degree }));
-      const newLinks: GLink[] = asArray<GLink>(sub.edges).map((e) => ({ source: endId(e.source), target: endId(e.target), predicate: e.predicate }));
+      const newNodes: GNode[] = asArray<GNode>(sub.nodes).map((n) => ({
+        id: n.id,
+        name: n.name,
+        type: n.type,
+        degree: n.degree,
+      }));
+      const newLinks: GLink[] = asArray<GLink>(sub.edges).map((e) => ({
+        source: endId(e.source),
+        target: endId(e.target),
+        predicate: e.predicate,
+      }));
       // dedup against the base + the already-expanded set so `extra` can't grow N×k.
       setExtra((prev) => {
         const haveNodes = new Set([...baseData.nodes, ...prev.nodes].map((n) => n.id));
@@ -298,7 +380,11 @@ export function GraphStudio() {
   const doMerge = (keepAlias: boolean) => {
     if (!mergeConfirm) return;
     merge.mutate(
-      { source_node_id: Number(mergeConfirm.source.id), target_node_id: Number(mergeConfirm.target.id), keep_as_alias: keepAlias },
+      {
+        source_node_id: Number(mergeConfirm.source.id),
+        target_node_id: Number(mergeConfirm.target.id),
+        keep_as_alias: keepAlias,
+      },
       {
         onSuccess: () => {
           toast(t('gph.merge.done', { source: mergeConfirm.source.name, target: mergeConfirm.target.name }));
@@ -414,7 +500,7 @@ export function GraphStudio() {
 
   // Context-menu action availability.
   const otherSelected = contextMenu?.node ? [...selectedIds].filter((id) => id !== contextMenu.node!.id) : [];
-  const mergeTarget = otherSelected.length === 1 ? data.nodes.find((n) => n.id === otherSelected[0]) ?? null : null;
+  const mergeTarget = otherSelected.length === 1 ? (data.nodes.find((n) => n.id === otherSelected[0]) ?? null) : null;
 
   return (
     <div className="flex h-full flex-col">
@@ -429,11 +515,18 @@ export function GraphStudio() {
         ref={wrapRef}
         onContextMenu={(e) => e.preventDefault()} // suppress the native menu over the graph
         className="relative min-h-0 flex-1 overflow-hidden rounded-lg"
-        style={{ background: 'var(--screen-bg)', boxShadow: 'inset 0 2px 22px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(0,0,0,0.45)' }}
+        style={{
+          background: 'var(--screen-bg)',
+          boxShadow: 'inset 0 2px 22px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(0,0,0,0.45)',
+        }}
       >
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ backgroundImage: 'linear-gradient(var(--screen-grid) 1px, transparent 1px), linear-gradient(90deg, var(--screen-grid) 1px, transparent 1px)', backgroundSize: '32px 32px' }}
+          style={{
+            backgroundImage:
+              'linear-gradient(var(--screen-grid) 1px, transparent 1px), linear-gradient(90deg, var(--screen-grid) 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+          }}
         />
 
         {size.w > 0 && data.nodes.length > 0 && (
@@ -510,7 +603,14 @@ export function GraphStudio() {
 
         {/* truncated banner */}
         {truncated && (
-          <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-md px-3 py-1.5 font-mono text-[10px]" style={{ background: 'color-mix(in srgb, var(--kind-agent) 18%, transparent)', color: 'var(--kind-agent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--kind-agent) 70%, transparent)' }}>
+          <div
+            className="absolute left-1/2 top-3 -translate-x-1/2 rounded-md px-3 py-1.5 font-mono text-[10px]"
+            style={{
+              background: 'color-mix(in srgb, var(--kind-agent) 18%, transparent)',
+              color: 'var(--kind-agent)',
+              boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--kind-agent) 70%, transparent)',
+            }}
+          >
             {t('gph.truncated', { shown: shownCount, total: totalCount })}
           </div>
         )}
@@ -520,9 +620,17 @@ export function GraphStudio() {
         {q.isError && (
           <Overlay>
             <div className="flex flex-col items-center gap-2">
-              <span className="h-[7px] w-[7px] rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }} />
+              <span
+                className="h-[7px] w-[7px] rounded-full"
+                style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }}
+              />
               <span>{t('gph.error')}</span>
-              <button type="button" onClick={() => void q.refetch()} className="font-mono text-[12px]" style={{ color: palette.nodeHot }}>
+              <button
+                type="button"
+                onClick={() => void q.refetch()}
+                className="font-mono text-[12px]"
+                style={{ color: palette.nodeHot }}
+              >
                 {t('gph.retry')}
               </button>
             </div>
@@ -532,23 +640,72 @@ export function GraphStudio() {
 
         {/* controls: hop + center + legend */}
         <div className="pointer-events-auto absolute left-4 top-4 flex flex-col gap-2.5">
-          <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: 'rgba(10,10,12,0.5)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
-            <span className="pl-1 font-mono text-[9.5px] uppercase tracking-[0.1em]" style={{ color: palette.text, opacity: 0.7 }}>{t('gph.hops')}</span>
+          <div
+            className="flex items-center gap-2 rounded-md px-2 py-1.5"
+            style={{ background: 'rgba(10,10,12,0.5)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}
+          >
+            <span
+              className="pl-1 font-mono text-[9.5px] uppercase tracking-[0.1em]"
+              style={{ color: palette.text, opacity: 0.7 }}
+            >
+              {t('gph.hops')}
+            </span>
             {/* depth still capped at 2 by backend security policy; 'Full' loads the whole graph via /graph/all */}
             <div className="flex gap-0.5">
               {[1, 2].map((d) => (
-                <button key={d} type="button" data-testid={`gph-hop-${d}`} onClick={() => { setFull(false); setDepth(d); }} className="h-[22px] w-[22px] rounded-sm font-mono text-[11px] tabular-nums transition-colors" style={!full && depth === d ? { background: 'color-mix(in srgb, var(--sec-graph) 28%, transparent)', color: ACCENT, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-graph) 45%, transparent)' } : { color: palette.text, background: 'rgba(255,255,255,0.06)' }}>
+                <button
+                  key={d}
+                  type="button"
+                  data-testid={`gph-hop-${d}`}
+                  onClick={() => {
+                    setFull(false);
+                    setDepth(d);
+                  }}
+                  className="h-[22px] w-[22px] rounded-sm font-mono text-[11px] tabular-nums transition-colors"
+                  style={
+                    !full && depth === d
+                      ? {
+                          background: 'color-mix(in srgb, var(--sec-graph) 28%, transparent)',
+                          color: ACCENT,
+                          boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-graph) 45%, transparent)',
+                        }
+                      : { color: palette.text, background: 'rgba(255,255,255,0.06)' }
+                  }
+                >
                   {d}
                 </button>
               ))}
-              <button type="button" data-testid="gph-hop-full" onClick={() => setFull(true)} className="h-[22px] rounded-sm px-2 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors" style={full ? { background: 'color-mix(in srgb, var(--sec-graph) 28%, transparent)', color: ACCENT, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-graph) 45%, transparent)' } : { color: palette.text, background: 'rgba(255,255,255,0.06)' }}>
+              <button
+                type="button"
+                data-testid="gph-hop-full"
+                onClick={() => setFull(true)}
+                className="h-[22px] rounded-sm px-2 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors"
+                style={
+                  full
+                    ? {
+                        background: 'color-mix(in srgb, var(--sec-graph) 28%, transparent)',
+                        color: ACCENT,
+                        boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-graph) 45%, transparent)',
+                      }
+                    : { color: palette.text, background: 'rgba(255,255,255,0.06)' }
+                }
+              >
                 {t('gph.full')}
               </button>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[9.5px]" style={{ background: 'rgba(10,10,12,0.5)', color: palette.text, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
+          <div
+            className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[9.5px]"
+            style={{
+              background: 'rgba(10,10,12,0.5)',
+              color: palette.text,
+              boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            }}
+          >
             <span className="uppercase tracking-[0.1em] opacity-60">{t('gph.center')}</span>
-            <span className="truncate" style={{ maxWidth: 160 }}>{center}</span>
+            <span className="truncate" style={{ maxWidth: 160 }}>
+              {center}
+            </span>
             {center !== DEFAULT_CENTER && (
               <button
                 type="button"
@@ -558,7 +715,15 @@ export function GraphStudio() {
                 className="ml-1 grid h-[18px] w-[18px] place-items-center rounded-sm"
                 style={{ background: 'rgba(255,255,255,0.08)', color: palette.text }}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={11} height={11} aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  width={11}
+                  height={11}
+                  aria-hidden="true"
+                >
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M3 4v4h4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -566,34 +731,77 @@ export function GraphStudio() {
             )}
           </div>
           {selectedIds.size > 0 && (
-            <div className="flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 font-mono text-[9.5px]" style={{ background: 'rgba(10,10,12,0.5)', color: palette.text, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
+            <div
+              className="flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 font-mono text-[9.5px]"
+              style={{
+                background: 'rgba(10,10,12,0.5)',
+                color: palette.text,
+                boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+              }}
+            >
               <span data-testid="gph-selcount">{t('gph.selected', { count: selectedIds.size })}</span>
-              <button type="button" onClick={() => setSelectedIds(new Set())} className="rounded-sm px-1.5 uppercase tracking-[0.08em]" style={{ background: 'rgba(255,255,255,0.08)' }}>
+              <button
+                type="button"
+                onClick={() => setSelectedIds(new Set())}
+                className="rounded-sm px-1.5 uppercase tracking-[0.08em]"
+                style={{ background: 'rgba(255,255,255,0.08)' }}
+              >
                 {t('gph.ctx.clearSelection')}
               </button>
             </div>
           )}
-          <div className="flex flex-col gap-1 rounded-md px-2.5 py-2" style={{ background: 'rgba(10,10,12,0.5)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
+          <div
+            className="flex flex-col gap-1 rounded-md px-2.5 py-2"
+            style={{ background: 'rgba(10,10,12,0.5)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}
+          >
             {typeLegend.rows.map(([ty, n]) => (
-              <span key={ty} className="flex items-center gap-1.5 font-mono text-[9.5px]" style={{ color: palette.text }}>
-                <span className="h-[6px] w-[6px] flex-none rounded-full" style={{ background: ty === '∅' ? FALLBACK : colorFor(ty), boxShadow: `0 0 5px ${ty === '∅' ? FALLBACK : colorFor(ty)}` }} />
+              <span
+                key={ty}
+                className="flex items-center gap-1.5 font-mono text-[9.5px]"
+                style={{ color: palette.text }}
+              >
+                <span
+                  className="h-[6px] w-[6px] flex-none rounded-full"
+                  style={{
+                    background: ty === '∅' ? FALLBACK : colorFor(ty),
+                    boxShadow: `0 0 5px ${ty === '∅' ? FALLBACK : colorFor(ty)}`,
+                  }}
+                />
                 <span className="flex-1">{ty === '∅' ? t('gph.untyped') : ty}</span>
                 <span className="opacity-50">{n}</span>
               </span>
             ))}
             {typeLegend.more > 0 && (
-              <span className="flex items-center gap-1.5 font-mono text-[9.5px]" style={{ color: palette.text, opacity: 0.6 }}>
+              <span
+                className="flex items-center gap-1.5 font-mono text-[9.5px]"
+                style={{ color: palette.text, opacity: 0.6 }}
+              >
                 <span className="h-[6px] w-[6px] flex-none rounded-full" style={{ background: FALLBACK }} />
                 <span className="flex-1">{t('gph.moreTypes', { count: typeLegend.more })}</span>
               </span>
             )}
           </div>
-          <TunePanel open={tuneOpen} onToggle={() => setTuneOpen((o) => !o)} values={tune} onChange={(patch) => setTune((prev) => ({ ...prev, ...patch }))} />
+          <TunePanel
+            open={tuneOpen}
+            onToggle={() => setTuneOpen((o) => !o)}
+            values={tune}
+            onChange={(patch) => setTune((prev) => ({ ...prev, ...patch }))}
+          />
         </div>
 
         {/* status slab */}
-        <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[10px]" style={{ background: 'rgba(10,10,12,0.5)', color: palette.text, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
-          <span className="h-[7px] w-[7px] rounded-full" style={frozen ? { background: 'var(--ink-4)' } : { background: ACCENT, boxShadow: `0 0 6px ${ACCENT}` }} />
+        <div
+          className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-md px-3 py-1.5 font-mono text-[10px]"
+          style={{
+            background: 'rgba(10,10,12,0.5)',
+            color: palette.text,
+            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+          }}
+        >
+          <span
+            className="h-[7px] w-[7px] rounded-full"
+            style={frozen ? { background: 'var(--ink-4)' } : { background: ACCENT, boxShadow: `0 0 6px ${ACCENT}` }}
+          />
           {frozen ? t('gph.frozen') : t('gph.live')} · {t('gph.status', { count: data.nodes.length })}
         </div>
 
@@ -606,12 +814,27 @@ export function GraphStudio() {
             expanding={expanding}
             hasSelection={selectedIds.size > 0}
             onClose={() => setContextMenu(null)}
-            onInspect={(node) => { setSelected(node); setContextMenu(null); }}
-            onRecenter={(node) => { recenter(node); setContextMenu(null); }}
+            onInspect={(node) => {
+              setSelected(node);
+              setContextMenu(null);
+            }}
+            onRecenter={(node) => {
+              recenter(node);
+              setContextMenu(null);
+            }}
             onExpand={(node) => void expandNeighbors(node)}
-            onMerge={(node, target) => { setMergeConfirm({ source: node, target }); setContextMenu(null); }}
-            onSelectVisible={() => { setSelectedIds(new Set(data.nodes.map((n) => n.id))); setContextMenu(null); }}
-            onClearSelection={() => { setSelectedIds(new Set()); setContextMenu(null); }}
+            onMerge={(node, target) => {
+              setMergeConfirm({ source: node, target });
+              setContextMenu(null);
+            }}
+            onSelectVisible={() => {
+              setSelectedIds(new Set(data.nodes.map((n) => n.id)));
+              setContextMenu(null);
+            }}
+            onClearSelection={() => {
+              setSelectedIds(new Set());
+              setContextMenu(null);
+            }}
           />
         )}
 

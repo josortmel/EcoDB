@@ -47,7 +47,8 @@ describe('sameTags', () => {
 
 describe('displayStatus', () => {
   // Stub t: localizes the known key, otherwise returns the i18next defaultValue.
-  const t = ((k: string, o?: { defaultValue?: string }) => (k === 'ing.statusValue.indexed' ? 'Indexed' : o?.defaultValue ?? k)) as unknown as TFunction;
+  const t = ((k: string, o?: { defaultValue?: string }) =>
+    k === 'ing.statusValue.indexed' ? 'Indexed' : (o?.defaultValue ?? k)) as unknown as TFunction;
 
   it('localizes a known status code', () => {
     expect(displayStatus('indexed', t)).toBe('Indexed');

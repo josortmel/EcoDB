@@ -36,7 +36,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function Stat({ k, v }: { k: string; v: string }) {
   return (
-    <div className="rounded-md p-3" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+    <div
+      className="rounded-md p-3"
+      style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+    >
       <div className="font-mono text-[15px] capitalize text-ink-1">{v}</div>
       <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{k}</div>
     </div>
@@ -48,7 +51,10 @@ function Warn({ children, amber }: { children: ReactNode; amber?: boolean }) {
   return (
     <div
       className="mb-3 flex items-start gap-2 rounded-md px-3 py-2.5"
-      style={{ background: `color-mix(in srgb, ${c} 10%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${c} 30%, transparent)` }}
+      style={{
+        background: `color-mix(in srgb, ${c} 10%, transparent)`,
+        boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${c} 30%, transparent)`,
+      }}
     >
       <span className="mt-[3px] h-[7px] w-[7px] flex-none rounded-full" style={{ background: c }} />
       <span className="text-[12px] leading-relaxed text-ink-1">{children}</span>
@@ -329,11 +335,19 @@ export function MemoryDrawer() {
           <>
             <div className="flex items-start justify-between gap-3 border-b border-[var(--card-hairline)] px-6 pb-4 pt-[22px]">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: kicker }}>
-                  <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: kicker, boxShadow: `0 0 8px ${kicker}` }} />
-                  {t('drawer.kindMemory')} · {tx(`drawer.type.${editing ? draft?.type ?? m.type : m.type}`)}
+                <div
+                  className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]"
+                  style={{ color: kicker }}
+                >
+                  <span
+                    className="h-[7px] w-[7px] flex-none rounded-full"
+                    style={{ background: kicker, boxShadow: `0 0 8px ${kicker}` }}
+                  />
+                  {t('drawer.kindMemory')} · {tx(`drawer.type.${editing ? (draft?.type ?? m.type) : m.type}`)}
                 </div>
-                <div className="mt-2 line-clamp-2 text-[16px] font-semibold leading-tight text-ink-1">{m.content.slice(0, 80)}</div>
+                <div className="mt-2 line-clamp-2 text-[16px] font-semibold leading-tight text-ink-1">
+                  {m.content.slice(0, 80)}
+                </div>
                 <div className="mt-1.5 font-mono text-[11px] text-ink-3">
                   {m.ts} · {m.agent ?? '—'}
                 </div>
@@ -352,10 +366,7 @@ export function MemoryDrawer() {
 
             <div className="flex-1 overflow-y-auto px-6 pb-6 pt-5">
               {m.stale && !editing && <Warn amber>{t('drawer.staleWarn')}</Warn>}
-              {!editing &&
-                asArray<string>(m.trustWarnings).map((w) => (
-                  <Warn key={w}>{w}</Warn>
-                ))}
+              {!editing && asArray<string>(m.trustWarnings).map((w) => <Warn key={w}>{w}</Warn>)}
               {error && <Warn>{error}</Warn>}
 
               {editing && draft ? (
@@ -375,7 +386,9 @@ export function MemoryDrawer() {
 
                   <div className="mt-5 grid grid-cols-2 gap-2.5">
                     <label className="flex flex-col gap-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{t('drawer.typeLabel')}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
+                        {t('drawer.typeLabel')}
+                      </span>
                       <select
                         value={draft.type}
                         onChange={(e) => setDraft({ ...draft, type: e.target.value as MemoryType })}
@@ -392,8 +405,13 @@ export function MemoryDrawer() {
                       </select>
                     </label>
                     <div className="flex flex-col gap-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{t('drawer.visibility')}</span>
-                      <div className="grid grid-cols-2 gap-1 rounded-md p-1" style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
+                        {t('drawer.visibility')}
+                      </span>
+                      <div
+                        className="grid grid-cols-2 gap-1 rounded-md p-1"
+                        style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                      >
                         {(['public', 'private'] as Visibility[]).map((v) => (
                           <button
                             key={v}
@@ -405,7 +423,8 @@ export function MemoryDrawer() {
                               draft.visibility === v
                                 ? {
                                     background: 'color-mix(in srgb, var(--kind-memory) 18%, transparent)',
-                                    boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--kind-memory) 35%, transparent)',
+                                    boxShadow:
+                                      'inset 0 0 0 1px color-mix(in srgb, var(--kind-memory) 35%, transparent)',
                                     color: 'var(--kind-memory)',
                                   }
                                 : { color: 'var(--ink-2)' }
@@ -430,7 +449,9 @@ export function MemoryDrawer() {
                           style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
                         >
                           {tag}
-                          <span aria-hidden className="text-ink-3">×</span>
+                          <span aria-hidden className="text-ink-3">
+                            ×
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -474,10 +495,17 @@ export function MemoryDrawer() {
                       className="rounded-md p-3 text-left transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
                       style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
                     >
-                      <div className="font-mono text-[15px] capitalize text-ink-1">{m.visibility ? tx(`drawer.vis.${m.visibility}`) : '—'}</div>
-                      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{t('drawer.visibility')}</div>
+                      <div className="font-mono text-[15px] capitalize text-ink-1">
+                        {m.visibility ? tx(`drawer.vis.${m.visibility}`) : '—'}
+                      </div>
+                      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
+                        {t('drawer.visibility')}
+                      </div>
                     </button>
-                    <Stat k={t('drawer.staleness.label')} v={t(m.stale ? 'drawer.staleness.stale' : 'drawer.staleness.active')} />
+                    <Stat
+                      k={t('drawer.staleness.label')}
+                      v={t(m.stale ? 'drawer.staleness.stale' : 'drawer.staleness.active')}
+                    />
                   </div>
 
                   {m.scoreBreakdown && (
@@ -486,8 +514,17 @@ export function MemoryDrawer() {
                         {SCORE_KEYS.map((k) => (
                           <div key={k} className="flex items-center gap-3">
                             <span className="w-[64px] flex-none font-mono text-[10px] text-ink-3">{k}</span>
-                            <span className="h-[6px] flex-1 overflow-hidden rounded-full" style={{ background: 'var(--inset)' }}>
-                              <span className="block h-full rounded-full" style={{ width: `${Math.round((m.scoreBreakdown?.[k] ?? 0) * 100)}%`, background: 'var(--chart-line)' }} />
+                            <span
+                              className="h-[6px] flex-1 overflow-hidden rounded-full"
+                              style={{ background: 'var(--inset)' }}
+                            >
+                              <span
+                                className="block h-full rounded-full"
+                                style={{
+                                  width: `${Math.round((m.scoreBreakdown?.[k] ?? 0) * 100)}%`,
+                                  background: 'var(--chart-line)',
+                                }}
+                              />
                             </span>
                             <span className="w-[34px] flex-none text-right font-mono text-[10px] tabular-nums text-ink-2">
                               {(m.scoreBreakdown?.[k] ?? 0).toFixed(2)}
@@ -526,7 +563,10 @@ export function MemoryDrawer() {
                     disabled={update.isPending}
                     data-testid="drawer-save"
                     className="flex-1 rounded-btn bg-btn-primary py-2.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-                    style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+                    style={{
+                      boxShadow:
+                        'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+                    }}
                   >
                     {update.isPending ? t('drawer.saving') : t('drawer.save')}
                   </button>
@@ -535,7 +575,10 @@ export function MemoryDrawer() {
                     onClick={cancelEdit}
                     disabled={update.isPending}
                     className="rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-                    style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+                    style={{
+                      background: 'var(--field-bg)',
+                      boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+                    }}
                   >
                     {t('drawer.cancel')}
                   </button>
@@ -550,7 +593,10 @@ export function MemoryDrawer() {
                       disabled={update.isPending}
                       data-testid="drawer-public-confirm"
                       className="flex-1 rounded-btn bg-btn-primary py-2.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-                      style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+                      style={{
+                        boxShadow:
+                          'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+                      }}
                     >
                       {update.isPending ? t('drawer.saving') : t('drawer.makePublic')}
                     </button>
@@ -559,7 +605,10 @@ export function MemoryDrawer() {
                       onClick={() => setConfirmPublic(false)}
                       disabled={update.isPending}
                       className="rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-                      style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+                      style={{
+                        background: 'var(--field-bg)',
+                        boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+                      }}
                     >
                       {t('drawer.cancel')}
                     </button>
@@ -575,7 +624,10 @@ export function MemoryDrawer() {
                       disabled={del.isPending}
                       data-testid="drawer-delete-confirm"
                       className="flex-1 rounded-btn py-2.5 font-body text-[12.5px] font-semibold text-red transition-[filter] hover:brightness-110 disabled:opacity-50"
-                      style={{ background: 'color-mix(in srgb, var(--red) 15%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 40%, transparent)' }}
+                      style={{
+                        background: 'color-mix(in srgb, var(--red) 15%, transparent)',
+                        boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 40%, transparent)',
+                      }}
                     >
                       {del.isPending ? t('drawer.deleting') : t('drawer.confirmDelete')}
                     </button>
@@ -584,7 +636,10 @@ export function MemoryDrawer() {
                       onClick={() => setConfirmDelete(false)}
                       disabled={del.isPending}
                       className="rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-                      style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+                      style={{
+                        background: 'var(--field-bg)',
+                        boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+                      }}
                     >
                       {t('drawer.cancel')}
                     </button>
@@ -598,7 +653,10 @@ export function MemoryDrawer() {
                     disabled={busy}
                     data-testid="drawer-stale"
                     className="flex-1 rounded-btn bg-btn-primary py-2.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-                    style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+                    style={{
+                      boxShadow:
+                        'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+                    }}
                   >
                     {m.stale ? t('drawer.markActive') : t('drawer.markStale')}
                   </button>
@@ -608,7 +666,10 @@ export function MemoryDrawer() {
                     disabled={busy}
                     data-testid="drawer-edit"
                     className="rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-                    style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+                    style={{
+                      background: 'var(--field-bg)',
+                      boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+                    }}
                   >
                     {t('drawer.edit')}
                   </button>
@@ -634,7 +695,10 @@ export function MemoryDrawer() {
 
         {/* BH4: confirm before dropping unsaved edits (scrim / Esc / ✕). */}
         {confirmDiscard && (
-          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 border-t border-[var(--card-hairline)] px-6 py-4" style={{ background: 'var(--card-bg)' }}>
+          <div
+            className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 border-t border-[var(--card-hairline)] px-6 py-4"
+            style={{ background: 'var(--card-bg)' }}
+          >
             <span className="font-mono text-[12px] text-ink-1">{t('drawer.discardPrompt')}</span>
             <div className="flex gap-2.5">
               <button
@@ -645,7 +709,10 @@ export function MemoryDrawer() {
                 }}
                 data-testid="drawer-discard"
                 className="flex-1 rounded-btn py-2.5 font-body text-[12.5px] font-semibold text-red transition-[filter] hover:brightness-110"
-                style={{ background: 'color-mix(in srgb, var(--red) 15%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 40%, transparent)' }}
+                style={{
+                  background: 'color-mix(in srgb, var(--red) 15%, transparent)',
+                  boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 40%, transparent)',
+                }}
               >
                 {t('drawer.discard')}
               </button>
@@ -653,7 +720,10 @@ export function MemoryDrawer() {
                 type="button"
                 onClick={() => setConfirmDiscard(false)}
                 className="rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)]"
-                style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+                style={{
+                  background: 'var(--field-bg)',
+                  boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+                }}
               >
                 {t('drawer.keepEditing')}
               </button>

@@ -201,7 +201,12 @@ export interface ClustersListResponse {
   cursor_next?: string | null;
 }
 
-export function useClusters(params: { agentIdentifier: string; level?: ClusterLevel; status?: ClusterStatus; limit?: number }) {
+export function useClusters(params: {
+  agentIdentifier: string;
+  level?: ClusterLevel;
+  status?: ClusterStatus;
+  limit?: number;
+}) {
   const qs = new URLSearchParams();
   qs.set('agent_identifier', params.agentIdentifier);
   if (params.level) qs.set('level', params.level);
@@ -219,7 +224,9 @@ export function useCluster(clusterId: string | null) {
     queryKey: ['ma', 'cluster', clusterId],
     queryFn: () => {
       assertUuid(clusterId!); // enabled gate guarantees non-null; validate + encode (VS3)
-      return apiGet<ClusterSummary & { metadata: Record<string, unknown> }>(`${V1}/clusters/${encodeURIComponent(clusterId!)}`);
+      return apiGet<ClusterSummary & { metadata: Record<string, unknown> }>(
+        `${V1}/clusters/${encodeURIComponent(clusterId!)}`,
+      );
     },
     enabled: !!clusterId,
   });
@@ -277,9 +284,20 @@ export function useNarrateCluster() {
 export function useSetClusterStatus() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ clusterId, status, reason }: { clusterId: string; status: 'active' | 'rejected' | 'superseded'; reason?: string }) => {
+    mutationFn: ({
+      clusterId,
+      status,
+      reason,
+    }: {
+      clusterId: string;
+      status: 'active' | 'rejected' | 'superseded';
+      reason?: string;
+    }) => {
       assertUuid(clusterId); // VS3 — destructive (status mutation), validate + encode
-      return apiPut<unknown>(`${V1}/clusters/${encodeURIComponent(clusterId)}/status`, reason ? { status, reason } : { status });
+      return apiPut<unknown>(
+        `${V1}/clusters/${encodeURIComponent(clusterId)}/status`,
+        reason ? { status, reason } : { status },
+      );
     },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['ma', 'clusters'] });
@@ -301,8 +319,13 @@ export interface ClusterSearchResponse {
 
 export function useClusterSearch() {
   return useMutation({
-    mutationFn: (body: { query_text: string; agent_identifier?: string; level?: string; status?: string; limit?: number }) =>
-      apiPost<ClusterSearchResponse>(`${V1}/clusters/search`, body),
+    mutationFn: (body: {
+      query_text: string;
+      agent_identifier?: string;
+      level?: string;
+      status?: string;
+      limit?: number;
+    }) => apiPost<ClusterSearchResponse>(`${V1}/clusters/search`, body),
   });
 }
 
@@ -418,7 +441,10 @@ export interface PromptTemplatesResponse {
 export function useCellTemplates(cellType?: string) {
   return useQuery({
     queryKey: ['ma', 'cell-templates', cellType ?? ''],
-    queryFn: () => apiGet<PromptTemplatesResponse>(`${V1}/cells/templates${cellType ? `?cell_type=${encodeURIComponent(cellType)}` : ''}`),
+    queryFn: () =>
+      apiGet<PromptTemplatesResponse>(
+        `${V1}/cells/templates${cellType ? `?cell_type=${encodeURIComponent(cellType)}` : ''}`,
+      ),
   });
 }
 
@@ -543,7 +569,19 @@ export function useDeleteProvider() {
 export function useTriggerCell() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ cellType, agentIdentifier, level, periodStart, periodEnd }: { cellType: string; agentIdentifier: string; level?: ClusterLevel; periodStart?: string; periodEnd?: string }) => {
+    mutationFn: ({
+      cellType,
+      agentIdentifier,
+      level,
+      periodStart,
+      periodEnd,
+    }: {
+      cellType: string;
+      agentIdentifier: string;
+      level?: ClusterLevel;
+      periodStart?: string;
+      periodEnd?: string;
+    }) => {
       const qs = new URLSearchParams();
       qs.set('agent_identifier', agentIdentifier);
       if (level) qs.set('level', level);

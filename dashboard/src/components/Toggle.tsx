@@ -20,7 +20,10 @@ export function Toggle({ on, onChange, label, disabled }: ToggleProps) {
       style={
         on
           ? { background: 'linear-gradient(180deg, var(--toggle-on-start), var(--toggle-on-end))' }
-          : { background: 'var(--inset)', boxShadow: 'inset 0 1px 2px var(--inset), inset 0 0 0 1px var(--card-hairline)' }
+          : {
+              background: 'var(--inset)',
+              boxShadow: 'inset 0 1px 2px var(--inset), inset 0 0 0 1px var(--card-hairline)',
+            }
       }
     >
       <span

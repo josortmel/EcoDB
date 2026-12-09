@@ -8,7 +8,15 @@ type IconProps = { className?: string };
 const icon = (path: ReactNode) =>
   function NavIcon({ className }: IconProps) {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} width={17} height={17} className={className}>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.7}
+        width={17}
+        height={17}
+        className={className}
+      >
         {path}
       </svg>
     );
@@ -45,7 +53,11 @@ const ICONS: Record<ViewId, (p: IconProps) => ReactNode> = {
     </>,
   ),
   ingestion: icon(
-    <path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2" strokeLinecap="round" strokeLinejoin="round" />,
+    <path
+      d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />,
   ),
   ontology: icon(
     <>
@@ -124,7 +136,10 @@ function NavItem({ id }: { id: ViewId }) {
       </span>
       <span className="min-w-0 flex-1 truncate">{t(`nav.${id}`)}</span>
       {active && (
-        <span className="h-[6px] w-[6px] flex-none rounded-full" style={{ background: color, boxShadow: `0 0 6px ${color}` }} />
+        <span
+          className="h-[6px] w-[6px] flex-none rounded-full"
+          style={{ background: color, boxShadow: `0 0 6px ${color}` }}
+        />
       )}
     </button>
   );
@@ -159,7 +174,11 @@ function NavUser() {
         className="flex-none text-ink-3 transition-colors hover:text-ink-1"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} width={16} height={16}>
-          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </button>
     </div>

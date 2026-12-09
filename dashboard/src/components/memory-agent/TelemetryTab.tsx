@@ -15,7 +15,19 @@ const CELL_TYPES = ['consolidation', 'foresight', 'skill_distillation'];
 const STATUSES = ['completed', 'running', 'failed', 'started'];
 const PAGE = 20;
 
-function FilterSelect({ label, value, anyLabel, options, onChange }: { label: string; value: string; anyLabel: string; options: string[]; onChange: (v: string) => void }) {
+function FilterSelect({
+  label,
+  value,
+  anyLabel,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  anyLabel: string;
+  options: string[];
+  onChange: (v: string) => void;
+}) {
   const [focused, setFocused] = useState(false);
   return (
     <label className="flex min-w-0 flex-col gap-1">
@@ -26,7 +38,12 @@ function FilterSelect({ label, value, anyLabel, options, onChange }: { label: st
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="min-w-0 rounded-[7px] px-2.5 py-1.5 font-mono text-[11px] text-ink-1 outline-none"
-        style={{ background: 'var(--inset)', boxShadow: focused ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)' : `inset 0 0 0 1px ${value ? 'color-mix(in srgb, var(--sec-memory-agent) 40%, transparent)' : 'var(--card-hairline)'}` }}
+        style={{
+          background: 'var(--inset)',
+          boxShadow: focused
+            ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)'
+            : `inset 0 0 0 1px ${value ? 'color-mix(in srgb, var(--sec-memory-agent) 40%, transparent)' : 'var(--card-hairline)'}`,
+        }}
       >
         <option value="">{anyLabel}</option>
         {options.map((o) => (
@@ -88,10 +105,24 @@ export function TelemetryTab({ agentIdentifier }: { agentIdentifier?: string }) 
       >
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-end gap-2.5">
-            <FilterSelect label={t('ma.telemetry.filter.type')} value={fType} anyLabel={t('ma.telemetry.filter.any')} options={CELL_TYPES} onChange={setFType} />
-            <FilterSelect label={t('ma.telemetry.filter.status')} value={fStatus} anyLabel={t('ma.telemetry.filter.any')} options={STATUSES} onChange={setFStatus} />
+            <FilterSelect
+              label={t('ma.telemetry.filter.type')}
+              value={fType}
+              anyLabel={t('ma.telemetry.filter.any')}
+              options={CELL_TYPES}
+              onChange={setFType}
+            />
+            <FilterSelect
+              label={t('ma.telemetry.filter.status')}
+              value={fStatus}
+              anyLabel={t('ma.telemetry.filter.any')}
+              options={STATUSES}
+              onChange={setFStatus}
+            />
             <label className="flex min-w-0 flex-col gap-1">
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{t('ma.telemetry.filter.agent')}</span>
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">
+                {t('ma.telemetry.filter.agent')}
+              </span>
               <input
                 value={fAgent}
                 onChange={(e) => setFAgent(e.target.value)}
@@ -105,16 +136,27 @@ export function TelemetryTab({ agentIdentifier }: { agentIdentifier?: string }) 
 
           {q.isError ? (
             <div className="flex flex-col items-center gap-2 py-8 text-center">
-              <span className="h-[7px] w-[7px] rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }} />
+              <span
+                className="h-[7px] w-[7px] rounded-full"
+                style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }}
+              />
               <span className="text-[12.5px] text-ink-2">{errMsg(q.error, t, t('ma.telemetry.error'))}</span>
-              <button type="button" onClick={refresh} className="font-mono text-[12px] text-ink-1 underline underline-offset-2">
+              <button
+                type="button"
+                onClick={refresh}
+                className="font-mono text-[12px] text-ink-1 underline underline-offset-2"
+              >
                 {t('ma.telemetry.retry')}
               </button>
             </div>
           ) : q.isPending ? (
             <div className="flex flex-col gap-2.5 py-1">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="h-[11px] animate-pulse rounded-sm" style={{ background: 'var(--inset)', width: `${90 - i * 15}%` }} />
+                <span
+                  key={i}
+                  className="h-[11px] animate-pulse rounded-sm"
+                  style={{ background: 'var(--inset)', width: `${90 - i * 15}%` }}
+                />
               ))}
             </div>
           ) : (

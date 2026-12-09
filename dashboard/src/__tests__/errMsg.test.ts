@@ -4,7 +4,8 @@ import { errMsg } from '../lib/errMsg';
 import { ApiError } from '../lib/api';
 
 // Stub t: echoes the key, appending {{secs}} so the param path is observable.
-const t = ((k: string, o?: Record<string, unknown>) => (o && 'secs' in o ? `${k}:${o.secs}` : k)) as unknown as TFunction;
+const t = ((k: string, o?: Record<string, unknown>) =>
+  o && 'secs' in o ? `${k}:${o.secs}` : k) as unknown as TFunction;
 
 describe('errMsg', () => {
   it('429 with Retry-After → rateLimitedWait carrying secs', () => {
@@ -57,10 +58,9 @@ describe('errMsg', () => {
     const tFull = ((k: string, o?: Record<string, unknown>) =>
       k === 'errors.serverError' && o
         ? `Server error (${o.status}). Check server logs for details.`
-        : k
-    ) as unknown as TFunction;
+        : k) as unknown as TFunction;
     expect(errMsg(new ApiError(500, 'internal'), tFull, 'fb')).toBe(
-      'Server error (500). Check server logs for details.'
+      'Server error (500). Check server logs for details.',
     );
   });
 });

@@ -19,9 +19,25 @@ interface Template {
 }
 
 const TEMPLATES: Template[] = [
-  { id: 'meeting', type: 'momento', fields: [{ key: 'topic', required: true }, { key: 'attendees' }, { key: 'notes', multiline: true }] },
-  { id: 'decision', type: 'decision', fields: [{ key: 'decision', required: true, multiline: true }, { key: 'context', multiline: true }, { key: 'alternatives' }] },
-  { id: 'discovery', type: 'descubrimiento', fields: [{ key: 'what', required: true, multiline: true }, { key: 'how' }, { key: 'implication', multiline: true }] },
+  {
+    id: 'meeting',
+    type: 'momento',
+    fields: [{ key: 'topic', required: true }, { key: 'attendees' }, { key: 'notes', multiline: true }],
+  },
+  {
+    id: 'decision',
+    type: 'decision',
+    fields: [
+      { key: 'decision', required: true, multiline: true },
+      { key: 'context', multiline: true },
+      { key: 'alternatives' },
+    ],
+  },
+  {
+    id: 'discovery',
+    type: 'descubrimiento',
+    fields: [{ key: 'what', required: true, multiline: true }, { key: 'how' }, { key: 'implication', multiline: true }],
+  },
 ];
 
 const VIS: Visibility[] = ['public', 'private'];
@@ -34,7 +50,19 @@ const fieldStyle = (focused: boolean) => ({
     : 'inset 0 1px 3px var(--inset), inset 0 0 0 1px var(--card-hairline)',
 });
 
-function Field({ label, value, onChange, multiline, required }: { label: string; value: string; onChange: (v: string) => void; multiline?: boolean; required?: boolean }) {
+function Field({
+  label,
+  value,
+  onChange,
+  multiline,
+  required,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  multiline?: boolean;
+  required?: boolean;
+}) {
   const [focused, setFocused] = useState(false);
   const cls = 'w-full rounded-md px-3 py-2 font-body text-[13px] text-ink-1 outline-none placeholder:text-ink-3';
   return (
@@ -44,9 +72,24 @@ function Field({ label, value, onChange, multiline, required }: { label: string;
         {required && <span className="text-accent"> *</span>}
       </span>
       {multiline ? (
-        <textarea value={value} onChange={(e) => onChange(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} rows={3} className={`${cls} resize-none`} style={fieldStyle(focused)} />
+        <textarea
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          rows={3}
+          className={`${cls} resize-none`}
+          style={fieldStyle(focused)}
+        />
       ) : (
-        <input value={value} onChange={(e) => onChange(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} className={cls} style={fieldStyle(focused)} />
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          className={cls}
+          style={fieldStyle(focused)}
+        />
       )}
     </label>
   );
@@ -74,14 +117,34 @@ function Chip({ active, label, onClick }: { active: boolean; label: string; onCl
       onClick={onClick}
       aria-pressed={active}
       className="rounded-[20px] px-3 py-1.5 font-mono text-[11px] transition-colors"
-      style={active ? { color: 'var(--accent)', background: 'rgba(245,99,30,0.13)', boxShadow: 'inset 0 0 0 1px rgba(245,99,30,0.4)' } : { color: 'var(--ink-3)', background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+      style={
+        active
+          ? {
+              color: 'var(--accent)',
+              background: 'rgba(245,99,30,0.13)',
+              boxShadow: 'inset 0 0 0 1px rgba(245,99,30,0.4)',
+            }
+          : { color: 'var(--ink-3)', background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }
+      }
     >
       {label}
     </button>
   );
 }
 
-function Btn({ children, onClick, primary, disabled, testid }: { children: ReactNode; onClick: () => void; primary?: boolean; disabled?: boolean; testid?: string }) {
+function Btn({
+  children,
+  onClick,
+  primary,
+  disabled,
+  testid,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  primary?: boolean;
+  disabled?: boolean;
+  testid?: string;
+}) {
   return (
     <button
       type="button"
@@ -89,7 +152,14 @@ function Btn({ children, onClick, primary, disabled, testid }: { children: React
       disabled={disabled}
       data-testid={testid}
       className={`rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold transition-[filter] disabled:opacity-50 ${primary ? 'bg-btn-primary text-white hover:brightness-105' : 'text-ink-1'}`}
-      style={primary ? { boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45)' } : { background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+      style={
+        primary
+          ? { boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45)' }
+          : {
+              background: 'var(--field-bg)',
+              boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+            }
+      }
     >
       {children}
     </button>
@@ -138,7 +208,9 @@ function ModalInner({ onClose }: { onClose: () => void }) {
       return;
     }
     if (e.key !== 'Tab' || !panelRef.current) return;
-    const f = panelRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])');
+    const f = panelRef.current.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])',
+    );
     if (f.length === 0) return;
     const first = f[0];
     const last = f[f.length - 1];
@@ -197,7 +269,10 @@ function ModalInner({ onClose }: { onClose: () => void }) {
   const onCreate = () => {
     if (!template) return;
     setError(null);
-    const tags = tagsRaw.split(',').map((s) => s.trim()).filter(Boolean);
+    const tags = tagsRaw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
     create.mutate(
       { content, type: template.type, visibility, tags: tags.length ? tags : undefined },
       {
@@ -218,7 +293,12 @@ function ModalInner({ onClose }: { onClose: () => void }) {
         onClick={onClose}
         aria-hidden
         className="absolute inset-0 transition-opacity duration-150"
-        style={{ background: 'rgba(18,14,10,0.45)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)', opacity: shown ? 1 : 0 }}
+        style={{
+          background: 'rgba(18,14,10,0.45)',
+          backdropFilter: 'blur(4px)',
+          WebkitBackdropFilter: 'blur(4px)',
+          opacity: shown ? 1 : 0,
+        }}
       />
       <div
         ref={panelRef}
@@ -239,19 +319,40 @@ function ModalInner({ onClose }: { onClose: () => void }) {
         {/* header */}
         <div className="flex flex-none items-center justify-between gap-3 border-b border-[var(--card-hairline)] px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <span className="h-[7px] w-[7px] rounded-full" style={{ background: 'var(--accent)', boxShadow: '0 0 6px var(--accent)' }} />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">{t('tpl.title')}</span>
-            {template && <span className="font-mono text-[11px] text-ink-3">· {tx(`tpl.template.${template.id}.name`)}</span>}
+            <span
+              className="h-[7px] w-[7px] rounded-full"
+              style={{ background: 'var(--accent)', boxShadow: '0 0 6px var(--accent)' }}
+            />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">
+              {t('tpl.title')}
+            </span>
+            {template && (
+              <span className="font-mono text-[11px] text-ink-3">· {tx(`tpl.template.${template.id}.name`)}</span>
+            )}
           </div>
-          <button type="button" onClick={onClose} aria-label={t('tpl.close')} className="grid h-[28px] w-[28px] place-items-center rounded-md text-ink-2 transition-colors hover:text-ink-1" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={14} height={14}><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t('tpl.close')}
+            className="grid h-[28px] w-[28px] place-items-center rounded-md text-ink-2 transition-colors hover:text-ink-1"
+            style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={14} height={14}>
+              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
 
         {/* body */}
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {error && (
-            <div className="mb-3 flex items-start gap-2 rounded-md px-3 py-2.5" style={{ background: 'color-mix(in srgb, var(--red) 10%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 30%, transparent)' }}>
+            <div
+              className="mb-3 flex items-start gap-2 rounded-md px-3 py-2.5"
+              style={{
+                background: 'color-mix(in srgb, var(--red) 10%, transparent)',
+                boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 30%, transparent)',
+              }}
+            >
               <span className="mt-[3px] h-[7px] w-[7px] flex-none rounded-full" style={{ background: 'var(--red)' }} />
               <span className="text-[12px] leading-relaxed text-ink-1">{error}</span>
             </div>
@@ -262,7 +363,12 @@ function ModalInner({ onClose }: { onClose: () => void }) {
               <p className="mb-3 text-[12.5px] text-ink-3">{t('tpl.pickSubtitle')}</p>
               <div className="flex flex-col gap-2.5">
                 {TEMPLATES.map((tpl) => (
-                  <TemplateCard key={tpl.id} name={tx(`tpl.template.${tpl.id}.name`)} desc={tx(`tpl.template.${tpl.id}.desc`)} onClick={() => pick(tpl)} />
+                  <TemplateCard
+                    key={tpl.id}
+                    name={tx(`tpl.template.${tpl.id}.name`)}
+                    desc={tx(`tpl.template.${tpl.id}.desc`)}
+                    onClick={() => pick(tpl)}
+                  />
                 ))}
               </div>
             </>
@@ -271,13 +377,27 @@ function ModalInner({ onClose }: { onClose: () => void }) {
           {step === 'compose' && template && (
             <div className="flex flex-col gap-3.5">
               {template.fields.map((f) => (
-                <Field key={f.key} label={tx(`tpl.field.${f.key}`)} value={fields[f.key] ?? ''} onChange={(v) => setFields((s) => ({ ...s, [f.key]: v }))} multiline={f.multiline} required={f.required} />
+                <Field
+                  key={f.key}
+                  label={tx(`tpl.field.${f.key}`)}
+                  value={fields[f.key] ?? ''}
+                  onChange={(v) => setFields((s) => ({ ...s, [f.key]: v }))}
+                  multiline={f.multiline}
+                  required={f.required}
+                />
               ))}
               <div className="flex flex-col gap-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">{t('tpl.visibility')}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">
+                  {t('tpl.visibility')}
+                </span>
                 <div className="flex gap-1.5">
                   {VIS.map((v) => (
-                    <Chip key={v} active={visibility === v} label={tx(`tpl.vis.${v}`)} onClick={() => setVisibility(v)} />
+                    <Chip
+                      key={v}
+                      active={visibility === v}
+                      label={tx(`tpl.vis.${v}`)}
+                      onClick={() => setVisibility(v)}
+                    />
                   ))}
                 </div>
               </div>
@@ -302,13 +422,19 @@ function ModalInner({ onClose }: { onClose: () => void }) {
               </label>
 
               <div>
-                <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">{t('tpl.entities')}</div>
+                <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">
+                  {t('tpl.entities')}
+                </div>
                 {(data?.entities?.length ?? 0) === 0 ? (
                   <div className="font-mono text-[11.5px] text-ink-3">{t('tpl.noEntities')}</div>
                 ) : (
                   <div className="flex flex-wrap gap-1.5" data-testid="tpl-entities">
                     {data?.entities.map((e, i) => (
-                      <span key={`${e.text}-${i}`} className="flex items-center gap-1.5 rounded-sm px-2 py-1 font-mono text-[10.5px] text-ink-1" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+                      <span
+                        key={`${e.text}-${i}`}
+                        className="flex items-center gap-1.5 rounded-sm px-2 py-1 font-mono text-[10.5px] text-ink-1"
+                        style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                      >
                         {e.text}
                         <span className="text-ink-3">{e.label}</span>
                       </span>
@@ -319,12 +445,19 @@ function ModalInner({ onClose }: { onClose: () => void }) {
 
               {(data?.suggested_triples?.length ?? 0) > 0 && (
                 <div>
-                  <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">{t('tpl.triples')}</div>
+                  <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">
+                    {t('tpl.triples')}
+                  </div>
                   <div className="flex flex-col gap-1.5">
                     {data?.suggested_triples.map((tr, i) => (
                       <div key={i} className="flex items-center gap-2 font-mono text-[11px] text-ink-2">
                         <span className="text-ink-1">{tr.subject}</span>
-                        <span className="rounded-sm px-1.5 py-0.5 text-[10px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>{tr.predicate}</span>
+                        <span
+                          className="rounded-sm px-1.5 py-0.5 text-[10px] text-ink-2"
+                          style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                        >
+                          {tr.predicate}
+                        </span>
                         <span className="text-ink-1">{tr.object}</span>
                       </div>
                     ))}
@@ -338,12 +471,8 @@ function ModalInner({ onClose }: { onClose: () => void }) {
         {/* footer */}
         <div className="flex flex-none items-center justify-between gap-2 border-t border-[var(--card-hairline)] px-5 py-3.5">
           <div>
-            {step === 'compose' && (
-              <Btn onClick={() => setStep('pick')}>{t('tpl.back')}</Btn>
-            )}
-            {step === 'preview' && (
-              <Btn onClick={() => setStep('compose')}>{t('tpl.back')}</Btn>
-            )}
+            {step === 'compose' && <Btn onClick={() => setStep('pick')}>{t('tpl.back')}</Btn>}
+            {step === 'preview' && <Btn onClick={() => setStep('compose')}>{t('tpl.back')}</Btn>}
           </div>
           <div className="flex gap-2">
             {step === 'compose' && (
@@ -358,7 +487,12 @@ function ModalInner({ onClose }: { onClose: () => void }) {
                     {preview.isPending ? t('tpl.analyzing') : t('tpl.rePreview')}
                   </Btn>
                 )}
-                <Btn primary onClick={onCreate} disabled={create.isPending || preview.isPending || !content.trim()} testid="tpl-create">
+                <Btn
+                  primary
+                  onClick={onCreate}
+                  disabled={create.isPending || preview.isPending || !content.trim()}
+                  testid="tpl-create"
+                >
                   {create.isPending ? t('tpl.creating') : t('tpl.create')}
                 </Btn>
               </>

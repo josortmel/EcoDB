@@ -40,7 +40,10 @@ export function DegradedBanner() {
       >
         <span
           className="h-[7px] w-[7px] flex-none rounded-full"
-          style={{ background: 'var(--kind-agent)', boxShadow: '0 0 6px color-mix(in srgb, var(--kind-agent) 60%, transparent)' }}
+          style={{
+            background: 'var(--kind-agent)',
+            boxShadow: '0 0 6px color-mix(in srgb, var(--kind-agent) 60%, transparent)',
+          }}
         />
         <span className="font-mono text-[11px] text-ink-1">{message}</span>
       </div>

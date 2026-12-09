@@ -16,10 +16,12 @@ npm run package  # electron-builder → release/*.exe (sin firmar)
 ```
 
 **Typecheck — correr SIEMPRE LOS DOS** (el renderer NO cubre main.ts):
+
 ```bash
 npx tsc -p tsconfig.json --noEmit           # renderer
 npx tsc -p tsconfig.electron.json --noEmit  # main process (electron)
 ```
+
 ⚠ Saltarse el tsc electron deja pasar bugs en main.ts (ya ocurrió: un caller de `resolveApiUrl` con args incompletos compiló "verde" en el renderer y rompía el SSE).
 
 ## Arquitectura

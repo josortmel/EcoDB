@@ -17,7 +17,10 @@ const hhmm = (ts: number): string => {
 };
 
 // ── Attention Inbox (the hero — §10: a decision center, not monitoring) ──
-const INBOX_ITEMS: { key: InboxClass; labelKey: 'cc.inbox.stale' | 'cc.inbox.alias' | 'cc.inbox.relations' | 'cc.inbox.lowTrust' }[] = [
+const INBOX_ITEMS: {
+  key: InboxClass;
+  labelKey: 'cc.inbox.stale' | 'cc.inbox.alias' | 'cc.inbox.relations' | 'cc.inbox.lowTrust';
+}[] = [
   { key: 'stale_memories', labelKey: 'cc.inbox.stale' },
   { key: 'pending_alias_candidates', labelKey: 'cc.inbox.alias' },
   { key: 'unconfirmed_relations', labelKey: 'cc.inbox.relations' },
@@ -26,10 +29,17 @@ const INBOX_ITEMS: { key: InboxClass; labelKey: 'cc.inbox.stale' | 'cc.inbox.ali
 
 function InboxDot({ on }: { on: boolean }) {
   return (
-    <span className="grid h-[14px] w-[14px] flex-none place-items-center rounded-full" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+    <span
+      className="grid h-[14px] w-[14px] flex-none place-items-center rounded-full"
+      style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+    >
       <span
         className={`h-[6px] w-[6px] rounded-full ${on ? 'motion-safe:animate-pulse' : ''}`}
-        style={on ? { background: 'var(--accent)', boxShadow: '0 0 6px rgba(245,99,30,0.6)' } : { background: 'var(--ink-4)', opacity: 0.6 }}
+        style={
+          on
+            ? { background: 'var(--accent)', boxShadow: '0 0 6px rgba(245,99,30,0.6)' }
+            : { background: 'var(--ink-4)', opacity: 0.6 }
+        }
       />
     </span>
   );
@@ -49,7 +59,10 @@ function AttentionInbox() {
       tooltip={t('cc.inbox.tip')}
       control={
         total > 0 ? (
-          <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white" style={{ background: 'var(--accent)' }}>
+          <span
+            className="rounded-md px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white"
+            style={{ background: 'var(--accent)' }}
+          >
             {total}
           </span>
         ) : undefined
@@ -74,13 +87,19 @@ function AttentionInbox() {
                 className="flex items-center gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-[var(--inset)]"
               >
                 <InboxDot on={count > 0} />
-                <span className={`flex-1 font-mono text-[12.5px] ${count > 0 ? 'text-ink-1' : 'text-ink-3'}`}>{t(labelKey)}</span>
+                <span className={`flex-1 font-mono text-[12.5px] ${count > 0 ? 'text-ink-1' : 'text-ink-3'}`}>
+                  {t(labelKey)}
+                </span>
                 <span
                   className="min-w-[28px] rounded-md px-2 py-0.5 text-center font-mono text-[11px] tabular-nums"
                   style={
                     count > 0
                       ? { background: 'var(--accent)', color: '#fff' }
-                      : { background: 'var(--inset)', color: 'var(--ink-2)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }
+                      : {
+                          background: 'var(--inset)',
+                          color: 'var(--ink-2)',
+                          boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                        }
                   }
                 >
                   {count}
@@ -113,13 +132,21 @@ function ActivityFeed() {
   // Loose call for the dynamic (backend-enum) event key + a humanized fallback.
   const tx = t as (k: string, o?: { defaultValue?: string }) => string;
   return (
-    <Panel title={t('cc.activity.title')} accent="var(--sec-explorer)" tag={t('cc.activity.tag')} tooltip={t('cc.activity.tip')}>
+    <Panel
+      title={t('cc.activity.title')}
+      accent="var(--sec-explorer)"
+      tag={t('cc.activity.tag')}
+      tooltip={t('cc.activity.tip')}
+    >
       {items.length === 0 ? (
         <div className="grid place-items-center py-6 font-mono text-[12px] text-ink-3">{t('cc.activity.empty')}</div>
       ) : (
         <div className="flex max-h-[260px] flex-col overflow-y-auto">
           {items.map((it) => (
-            <div key={it.id} className="flex items-center gap-3 border-b border-[var(--card-hairline)] py-2.5 last:border-0">
+            <div
+              key={it.id}
+              className="flex items-center gap-3 border-b border-[var(--card-hairline)] py-2.5 last:border-0"
+            >
               <span className="flex-none font-mono text-[10.5px] tabular-nums text-ink-3">{hhmm(it.ts)}</span>
               <span className="min-w-0 flex-1 truncate text-[12.5px] text-ink-1">
                 {tx(`cc.activity.event.${it.event}`, { defaultValue: it.event.replace(/_/g, ' ') })}
@@ -135,7 +162,10 @@ function ActivityFeed() {
 // ── Knowledge health (real /api/v1/stats/knowledge) ──
 function HealthStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md p-2 text-center" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+    <div
+      className="rounded-md p-2 text-center"
+      style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+    >
       <div className="font-mono text-[14px] tabular-nums text-ink-1">{value}</div>
       <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-ink-3">{label}</div>
     </div>
@@ -160,15 +190,21 @@ function KnowledgeHealth() {
               <HealthStat label={t('cc.health.duplicates')} value={fmt(k.duplicate_candidate_count)} />
             </div>
             <div className="mt-3">
-              <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{t('cc.health.top')}</div>
+              <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">
+                {t('cc.health.top')}
+              </div>
               <div className="flex flex-col gap-1">
-                {asArray<TopEntity>(k.top_entities_by_degree).slice(0, 5).map((e) => (
-                  <div key={e.id} className="flex items-center gap-2 text-[11.5px]">
-                    <span className="flex-1 truncate text-ink-1">{e.name}</span>
-                    <span className="font-mono text-[9.5px] text-ink-3">{e.type}</span>
-                    <span className="w-[30px] flex-none text-right font-mono text-[10px] tabular-nums text-ink-2">{e.degree}</span>
-                  </div>
-                ))}
+                {asArray<TopEntity>(k.top_entities_by_degree)
+                  .slice(0, 5)
+                  .map((e) => (
+                    <div key={e.id} className="flex items-center gap-2 text-[11.5px]">
+                      <span className="flex-1 truncate text-ink-1">{e.name}</span>
+                      <span className="font-mono text-[9.5px] text-ink-3">{e.type}</span>
+                      <span className="w-[30px] flex-none text-right font-mono text-[10px] tabular-nums text-ink-2">
+                        {e.degree}
+                      </span>
+                    </div>
+                  ))}
               </div>
             </div>
           </>
@@ -230,15 +266,21 @@ function Ingestion() {
             >
               <div
                 className="font-mono text-[16px] tabular-nums"
-                style={{ color: s.tone === 'proc' ? 'var(--accent)' : s.tone === 'err' ? 'var(--red)' : 'var(--ink-1)' }}
+                style={{
+                  color: s.tone === 'proc' ? 'var(--accent)' : s.tone === 'err' ? 'var(--red)' : 'var(--ink-1)',
+                }}
               >
                 {counts[s.key]}
               </div>
-              <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.04em] text-ink-3">{t(`cc.ingestion.short.${s.key}`)}</div>
+              <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.04em] text-ink-3">
+                {t(`cc.ingestion.short.${s.key}`)}
+              </div>
             </div>
           ))}
         </div>
-        {total === 100 && <div className="mt-1.5 text-center font-mono text-[9.5px] text-ink-3">{t('cc.ingestion.capped')}</div>}
+        {total === 100 && (
+          <div className="mt-1.5 text-center font-mono text-[9.5px] text-ink-3">{t('cc.ingestion.capped')}</div>
+        )}
         <button
           type="button"
           onClick={() => setView('ingestion')}
@@ -313,7 +355,9 @@ export function CommandCenter() {
         <div className="md:col-span-1 xl:col-span-3">
           <StatCard
             label={t('cc.stat.latency')}
-            value={!noSearches && search.data?.p95_latency_ms != null ? String(Math.round(search.data.p95_latency_ms)) : '—'}
+            value={
+              !noSearches && search.data?.p95_latency_ms != null ? String(Math.round(search.data.p95_latency_ms)) : '—'
+            }
             unit={!noSearches && search.data?.p95_latency_ms != null ? t('cc.stat.msP95') : undefined}
             sub={noSearches ? t('cc.stat.noSearches') : t('cc.stat.latencySub')}
             loading={search.isPending}

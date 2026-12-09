@@ -6,10 +6,18 @@ import { MA_ACCENT } from './utils';
 
 function StatBox({ label, value, signal }: { label: string; value: string; signal?: boolean }) {
   return (
-    <div className="rounded-md p-3" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+    <div
+      className="rounded-md p-3"
+      style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+    >
       <div className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-3">{label}</div>
       <div className="mt-1 flex items-center gap-1.5 font-mono text-[16px] tabular-nums text-ink-1">
-        {signal && <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }} />}
+        {signal && (
+          <span
+            className="h-[7px] w-[7px] flex-none rounded-full"
+            style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }}
+          />
+        )}
         {value}
       </div>
     </div>
@@ -30,7 +38,11 @@ export function HealthSummary() {
           {lastRuns.length > 0 && (
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {lastRuns.map(([type, ts]) => (
-                <StatBox key={type} label={type} value={ts ? t('ma.telemetry.ago', { age: relativeAge(Date.parse(ts)) }) : t('ma.telemetry.never')} />
+                <StatBox
+                  key={type}
+                  label={type}
+                  value={ts ? t('ma.telemetry.ago', { age: relativeAge(Date.parse(ts)) }) : t('ma.telemetry.never')}
+                />
               ))}
             </div>
           )}

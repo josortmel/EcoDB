@@ -14,7 +14,9 @@ export function DismissForm({ onConfirm, onCancel }: { onConfirm: (reason: strin
   const canConfirm = reason.trim().length > 0;
   return (
     <div className="mt-2.5 flex flex-col gap-2">
-      <label className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{t('ma.briefing.dismissReason')}</label>
+      <label className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">
+        {t('ma.briefing.dismissReason')}
+      </label>
       <textarea
         value={reason}
         onChange={(e) => setReason(e.target.value)}
@@ -26,7 +28,9 @@ export function DismissForm({ onConfirm, onCancel }: { onConfirm: (reason: strin
         className="resize-none rounded-[7px] px-2.5 py-1.5 font-body text-[12px] text-ink-1 outline-none placeholder:text-ink-4"
         style={{
           background: 'var(--inset)',
-          boxShadow: focused ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)' : 'inset 0 0 0 1px var(--card-hairline)',
+          boxShadow: focused
+            ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)'
+            : 'inset 0 0 0 1px var(--card-hairline)',
         }}
       />
       <div className="flex gap-2">
@@ -55,7 +59,11 @@ export function DismissForm({ onConfirm, onCancel }: { onConfirm: (reason: strin
 export function DismissTrigger({ onClick }: { onClick: () => void }) {
   const { t } = useTranslation();
   return (
-    <button type="button" onClick={onClick} className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3 transition-colors hover:text-red">
+    <button
+      type="button"
+      onClick={onClick}
+      className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3 transition-colors hover:text-red"
+    >
       {t('ma.briefing.dismiss')}
     </button>
   );

@@ -77,7 +77,10 @@ function installSessionSecurity(): void {
 function registerIpc(): void {
   ipcMain.handle(
     'ecodb:fetch',
-    async (_e, args: { path: string; opts?: { method?: string; body?: unknown; headers?: Record<string, string> } }) => {
+    async (
+      _e,
+      args: { path: string; opts?: { method?: string; body?: unknown; headers?: Record<string, string> } },
+    ) => {
       // SSRF guard (FB2-H1): the path must resolve to the API origin — never
       // off-host. Otherwise the Bearer key could be sent to an attacker.
       const target = resolveApiUrl(args.path, getApiBase());
@@ -218,63 +221,66 @@ function registerIpc(): void {
   // stream the file's CONTENT (not its path) to POST /documents/upload. The whole flow
   // (dialog → read → POST) lives in main: the host path never crosses to the renderer,
   // and the renderer only supplies project_id/visibility.
-  ipcMain.handle('ecodb:uploadDocument', async (_e, args: { project_id?: number; visibility?: 'public' | 'private' }) => {
-    if (!win) return { ok: false, canceled: true };
-    const r = await dialog.showOpenDialog(win, {
-      properties: ['openFile'],
-      filters: [
-        { name: 'Documents', extensions: UPLOAD_DOC_EXT },
-        { name: 'Audio', extensions: UPLOAD_AUDIO_EXT },
-        { name: 'All Files', extensions: ['*'] },
-      ],
-    });
-    if (r.canceled || r.filePaths.length === 0) return { ok: false, canceled: true };
-    const filePath = r.filePaths[0];
-    const filename = path.basename(filePath);
-    // Allowlist by extension even via "All Files" — never read/upload a .env/.key/etc.
-    const ext = path.extname(filename).slice(1).toLowerCase();
-    if (!UPLOAD_ALLOWED_EXT.has(ext)) return { ok: false, status: 0, data: null, error: 'unsupported_type' };
-    const key = decryptApiKey();
-    if (!key) return { ok: false, status: 401, data: null, error: 'no_api_key' };
-    const pid = Number.isInteger(args?.project_id) ? args.project_id : 1;
-    const vis = args?.visibility === 'private' ? 'private' : 'public';
-    const target = resolveApiUrl(`/documents/upload?project_id=${pid}&visibility=${vis}`, getApiBase());
-    if (!target) return { ok: false, status: 400, data: null, error: 'invalid_path' };
-    try {
-      const st = await stat(filePath);
-      if (st.size > MAX_UPLOAD_BYTES) return { ok: false, status: 0, data: null, error: 'file_too_large' };
-      const buf = await readFile(filePath);
-      // Build the multipart body manually as a Buffer. Electron's main-process
-      // fetch does NOT reliably serialize a global (undici) FormData/Blob — the
-      // part comes through empty, so the backend never receives the file. A raw
-      // Buffer body with an explicit boundary works with any fetch impl.
-      const boundary = `----ecodb${Date.now().toString(16)}`;
-      const safeName = filename.replace(/["\r\n]/g, '_');
-      const head = Buffer.from(
-        `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${safeName}"\r\n` +
-          `Content-Type: application/octet-stream\r\n\r\n`,
-      );
-      const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
-      const body = Buffer.concat([head, buf, tail]);
-      const res = await fetch(target, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'Content-Type': `multipart/form-data; boundary=${boundary}` },
-        body,
+  ipcMain.handle(
+    'ecodb:uploadDocument',
+    async (_e, args: { project_id?: number; visibility?: 'public' | 'private' }) => {
+      if (!win) return { ok: false, canceled: true };
+      const r = await dialog.showOpenDialog(win, {
+        properties: ['openFile'],
+        filters: [
+          { name: 'Documents', extensions: UPLOAD_DOC_EXT },
+          { name: 'Audio', extensions: UPLOAD_AUDIO_EXT },
+          { name: 'All Files', extensions: ['*'] },
+        ],
       });
-      const text = await res.text();
-      let data: unknown = null;
-      if (text) {
-        try {
-          data = JSON.parse(text);
-        } catch {
-          data = text;
+      if (r.canceled || r.filePaths.length === 0) return { ok: false, canceled: true };
+      const filePath = r.filePaths[0];
+      const filename = path.basename(filePath);
+      // Allowlist by extension even via "All Files" — never read/upload a .env/.key/etc.
+      const ext = path.extname(filename).slice(1).toLowerCase();
+      if (!UPLOAD_ALLOWED_EXT.has(ext)) return { ok: false, status: 0, data: null, error: 'unsupported_type' };
+      const key = decryptApiKey();
+      if (!key) return { ok: false, status: 401, data: null, error: 'no_api_key' };
+      const pid = Number.isInteger(args?.project_id) ? args.project_id : 1;
+      const vis = args?.visibility === 'private' ? 'private' : 'public';
+      const target = resolveApiUrl(`/documents/upload?project_id=${pid}&visibility=${vis}`, getApiBase());
+      if (!target) return { ok: false, status: 400, data: null, error: 'invalid_path' };
+      try {
+        const st = await stat(filePath);
+        if (st.size > MAX_UPLOAD_BYTES) return { ok: false, status: 0, data: null, error: 'file_too_large' };
+        const buf = await readFile(filePath);
+        // Build the multipart body manually as a Buffer. Electron's main-process
+        // fetch does NOT reliably serialize a global (undici) FormData/Blob — the
+        // part comes through empty, so the backend never receives the file. A raw
+        // Buffer body with an explicit boundary works with any fetch impl.
+        const boundary = `----ecodb${Date.now().toString(16)}`;
+        const safeName = filename.replace(/["\r\n]/g, '_');
+        const head = Buffer.from(
+          `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${safeName}"\r\n` +
+            `Content-Type: application/octet-stream\r\n\r\n`,
+        );
+        const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
+        const body = Buffer.concat([head, buf, tail]);
+        const res = await fetch(target, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${key}`, 'Content-Type': `multipart/form-data; boundary=${boundary}` },
+          body,
+        });
+        const text = await res.text();
+        let data: unknown = null;
+        if (text) {
+          try {
+            data = JSON.parse(text);
+          } catch {
+            data = text;
+          }
         }
+        return { ok: res.ok, status: res.status, data, filename };
+      } catch {
+        return { ok: false, status: 0, data: null, error: 'network' };
       }
-      return { ok: res.ok, status: res.status, data, filename };
-    } catch {
-      return { ok: false, status: 0, data: null, error: 'network' };
-    }
-  });
+    },
+  );
 }
 
 // ── window ───────────────────────────────────────────────────────────────
@@ -288,7 +294,9 @@ function createWindow(): void {
     // #49 — Win11 Mica: a subtle wallpaper-tinted window base. show:false +
     // ready-to-show already prevents the white flash, so a transparent base lets
     // Mica show through at the window chrome. Non-Win32 keeps the opaque bd-2.
-    ...(process.platform === 'win32' ? { backgroundMaterial: 'mica' as const, backgroundColor: '#00000000' } : { backgroundColor: '#ddd9d1' }),
+    ...(process.platform === 'win32'
+      ? { backgroundMaterial: 'mica' as const, backgroundColor: '#00000000' }
+      : { backgroundColor: '#ddd9d1' }),
     title: 'EcoDB',
     icon: path.join(APP_ROOT, 'build', 'icon.png'),
     webPreferences: {

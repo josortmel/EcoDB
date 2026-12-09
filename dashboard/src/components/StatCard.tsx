@@ -32,7 +32,9 @@ export function StatCard({ label, value, unit, sub, accent, loading, error, onCl
           {unit && !error && <span className="ml-0.5 text-[12px] text-ink-3">{unit}</span>}
         </span>
       )}
-      {sub && <span className="truncate font-mono text-[10px] text-ink-3">{error ? t('cc.stat.unavailable') : sub}</span>}
+      {sub && (
+        <span className="truncate font-mono text-[10px] text-ink-3">{error ? t('cc.stat.unavailable') : sub}</span>
+      )}
     </>
   );
 
@@ -43,7 +45,9 @@ export function StatCard({ label, value, unit, sub, accent, loading, error, onCl
           {inner}
         </button>
       ) : (
-        <div title={tooltip} className={`flex w-full flex-col gap-1.5 ${tooltip ? 'cursor-help' : ''}`}>{inner}</div>
+        <div title={tooltip} className={`flex w-full flex-col gap-1.5 ${tooltip ? 'cursor-help' : ''}`}>
+          {inner}
+        </div>
       )}
     </GlassCard>
   );

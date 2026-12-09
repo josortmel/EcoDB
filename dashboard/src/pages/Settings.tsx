@@ -49,75 +49,91 @@ function ApiKeyManagement() {
     });
 
   const copy = () => {
-    if (revealed) void navigator.clipboard?.writeText(revealed)?.then(() => setCopied(true))?.catch(() => {});
+    if (revealed)
+      void navigator.clipboard
+        ?.writeText(revealed)
+        ?.then(() => setCopied(true))
+        ?.catch(() => {});
   };
 
   return (
     <Panel title={t('set.apiKeys.title')} accent={SETTINGS_ACCENT}>
       {is403 ? (
-        <div className="grid place-items-center py-6 text-center font-mono text-[12px] text-ink-3">{t('set.limitedAccess')}</div>
-      ) : (
-      <PanelState
-        loading={keys.isPending}
-        error={keys.isError}
-        onRetry={() => void keys.refetch()}
-        empty={asArray(keys.data).length === 0}
-        emptyLabel={t('set.apiKeys.none')}
-      >
-        {revealed && (
-          <div
-            className="mb-3 flex flex-col gap-2 rounded-md p-3"
-            style={{ background: 'rgba(245,99,30,0.08)', boxShadow: 'inset 0 0 0 1px rgba(245,99,30,0.3)' }}
-          >
-            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent">{t('set.apiKeys.shownOnce')}</div>
-            <code className="select-all break-all font-mono text-[12px] text-ink-1">{revealed}</code>
-            <div className="flex gap-2">
-              <button type="button" onClick={copy} className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-accent" style={{ background: 'rgba(245,99,30,0.13)' }}>
-                {copied ? t('set.apiKeys.copied') : t('set.apiKeys.copy')}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  // If we put the key on the OS clipboard, clear it on dismiss (adv-seg LOW).
-                  if (copied) void navigator.clipboard?.writeText('')?.catch(() => {});
-                  setRevealed(null);
-                }}
-                className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-ink-3"
-              >
-                {t('set.apiKeys.dismiss')}
-              </button>
-            </div>
-          </div>
-        )}
-        <div className="flex flex-col">
-          {asArray<ApiKey>(keys.data).map((k) => (
-            <div key={k.id} className="flex items-center gap-3 border-b border-[var(--card-hairline)] py-2.5 last:border-0">
-              <span className="flex-1 font-mono text-[12.5px] text-ink-1">{k.name}</span>
-              <span className="font-mono text-[10px]" style={{ color: k.active ? 'var(--grn)' : 'var(--ink-4)' }}>
-                {k.active ? t('set.apiKeys.active') : t('set.apiKeys.inactive')}
-              </span>
-              <button
-                type="button"
-                onClick={() => onRotate(k.id)}
-                disabled={rotate.isPending}
-                className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-ink-2 disabled:opacity-50"
-                style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
-              >
-                {t('set.apiKeys.rotate')}
-              </button>
-              <button
-                type="button"
-                disabled
-                aria-disabled
-                title={t('set.requiresBackend')}
-                className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-red opacity-40"
-              >
-                {t('set.apiKeys.revoke')}
-              </button>
-            </div>
-          ))}
+        <div className="grid place-items-center py-6 text-center font-mono text-[12px] text-ink-3">
+          {t('set.limitedAccess')}
         </div>
-      </PanelState>
+      ) : (
+        <PanelState
+          loading={keys.isPending}
+          error={keys.isError}
+          onRetry={() => void keys.refetch()}
+          empty={asArray(keys.data).length === 0}
+          emptyLabel={t('set.apiKeys.none')}
+        >
+          {revealed && (
+            <div
+              className="mb-3 flex flex-col gap-2 rounded-md p-3"
+              style={{ background: 'rgba(245,99,30,0.08)', boxShadow: 'inset 0 0 0 1px rgba(245,99,30,0.3)' }}
+            >
+              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent">
+                {t('set.apiKeys.shownOnce')}
+              </div>
+              <code className="select-all break-all font-mono text-[12px] text-ink-1">{revealed}</code>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={copy}
+                  className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-accent"
+                  style={{ background: 'rgba(245,99,30,0.13)' }}
+                >
+                  {copied ? t('set.apiKeys.copied') : t('set.apiKeys.copy')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    // If we put the key on the OS clipboard, clear it on dismiss (adv-seg LOW).
+                    if (copied) void navigator.clipboard?.writeText('')?.catch(() => {});
+                    setRevealed(null);
+                  }}
+                  className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-ink-3"
+                >
+                  {t('set.apiKeys.dismiss')}
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="flex flex-col">
+            {asArray<ApiKey>(keys.data).map((k) => (
+              <div
+                key={k.id}
+                className="flex items-center gap-3 border-b border-[var(--card-hairline)] py-2.5 last:border-0"
+              >
+                <span className="flex-1 font-mono text-[12.5px] text-ink-1">{k.name}</span>
+                <span className="font-mono text-[10px]" style={{ color: k.active ? 'var(--grn)' : 'var(--ink-4)' }}>
+                  {k.active ? t('set.apiKeys.active') : t('set.apiKeys.inactive')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onRotate(k.id)}
+                  disabled={rotate.isPending}
+                  className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-ink-2 disabled:opacity-50"
+                  style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                >
+                  {t('set.apiKeys.rotate')}
+                </button>
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled
+                  title={t('set.requiresBackend')}
+                  className="rounded-sm px-2.5 py-1 font-mono text-[11px] text-red opacity-40"
+                >
+                  {t('set.apiKeys.revoke')}
+                </button>
+              </div>
+            ))}
+          </div>
+        </PanelState>
       )}
     </Panel>
   );
@@ -135,7 +151,10 @@ function ConnectionPanel() {
   const [focused, setFocused] = useState(false);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
-    void window.ecodb?.getConfig?.().then((c) => setUrl(c.apiBaseUrl)).catch(() => {});
+    void window.ecodb
+      ?.getConfig?.()
+      .then((c) => setUrl(c.apiBaseUrl))
+      .catch(() => {});
   }, []);
   const trimmed = url.trim();
   const valid = /^https?:\/\/[^/\s]+/i.test(trimmed);
@@ -158,7 +177,9 @@ function ConnectionPanel() {
   return (
     <Panel title={t('set.conn.title')} accent={SETTINGS_ACCENT}>
       <label className="block">
-        <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{t('set.conn.urlLabel')}</span>
+        <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
+          {t('set.conn.urlLabel')}
+        </span>
         <input
           type="text"
           value={url}
@@ -223,7 +244,9 @@ export function Settings() {
           </Panel>
         ) : (
           <Panel title={t('set.trust.title')} accent={SETTINGS_ACCENT}>
-            <div className="grid place-items-center py-6 font-mono text-[12px] text-ink-3">{t('set.limitedAccess')}</div>
+            <div className="grid place-items-center py-6 font-mono text-[12px] text-ink-3">
+              {t('set.limitedAccess')}
+            </div>
           </Panel>
         )}
 
@@ -257,7 +280,10 @@ export function Settings() {
 
       <div
         className="mt-4 flex items-start gap-2.5 rounded-md px-4 py-3"
-        style={{ background: 'color-mix(in srgb, var(--kind-agent) 8%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--kind-agent) 25%, transparent)' }}
+        style={{
+          background: 'color-mix(in srgb, var(--kind-agent) 8%, transparent)',
+          boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--kind-agent) 25%, transparent)',
+        }}
       >
         <span className="mt-[3px] h-[7px] w-[7px] flex-none rounded-full" style={{ background: 'var(--kind-agent)' }} />
         <span className="text-[12px] leading-relaxed text-ink-2">{t('set.crossOrgNote')}</span>

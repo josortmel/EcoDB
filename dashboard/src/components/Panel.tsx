@@ -20,7 +20,10 @@ export function Panel({ title, accent, tag, control, className, tooltip, childre
       <div className="mb-3 flex flex-none items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
           {accent && (
-            <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: accent, boxShadow: `0 0 6px ${accent}` }} />
+            <span
+              className="h-[7px] w-[7px] flex-none rounded-full"
+              style={{ background: accent, boxShadow: `0 0 6px ${accent}` }}
+            />
           )}
           <span
             title={tooltip}
@@ -40,7 +43,11 @@ function ShimmerRows() {
   return (
     <div className="flex flex-col gap-2.5 py-1">
       {[0, 1, 2].map((i) => (
-        <span key={i} className="h-[11px] animate-pulse rounded-sm" style={{ background: 'var(--inset)', width: `${90 - i * 15}%` }} />
+        <span
+          key={i}
+          className="h-[11px] animate-pulse rounded-sm"
+          style={{ background: 'var(--inset)', width: `${90 - i * 15}%` }}
+        />
       ))}
     </div>
   );
@@ -62,16 +69,26 @@ export function PanelState({ loading, error, empty, emptyLabel, onRetry, childre
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-6 text-center">
-        <span className="h-[7px] w-[7px] rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }} />
+        <span
+          className="h-[7px] w-[7px] rounded-full"
+          style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }}
+        />
         <span className="font-mono text-[12px] text-ink-2">{t('cc.error')}</span>
         {onRetry && (
-          <button type="button" onClick={onRetry} className="font-mono text-[12px] text-ink-1 underline underline-offset-2">
+          <button
+            type="button"
+            onClick={onRetry}
+            className="font-mono text-[12px] text-ink-1 underline underline-offset-2"
+          >
             {t('cc.retry')}
           </button>
         )}
       </div>
     );
   }
-  if (empty) return <div className="grid place-items-center py-6 font-mono text-[12px] text-ink-3">{emptyLabel ?? t('cc.empty')}</div>;
+  if (empty)
+    return (
+      <div className="grid place-items-center py-6 font-mono text-[12px] text-ink-3">{emptyLabel ?? t('cc.empty')}</div>
+    );
   return <>{children}</>;
 }
