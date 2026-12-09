@@ -854,3 +854,6 @@ export function GraphStudio() {
     </div>
   );
 }
+
+// #1479 C3: error de tipos A PROPÓSITO, para ver el rojo del trabajo dashboard. Esta rama se borra.
+export const rojoDePrueba: number = 'no soy un número';
