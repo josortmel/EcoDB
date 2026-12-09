@@ -19,6 +19,9 @@ export const useActivityStore = create<ActivityState>((set) => ({
   items: [],
   push: (event) =>
     set((s) => ({
-      items: [{ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, event, ts: Date.now() }, ...s.items].slice(0, MAX),
+      items: [
+        { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, event, ts: Date.now() },
+        ...s.items,
+      ].slice(0, MAX),
     })),
 }));

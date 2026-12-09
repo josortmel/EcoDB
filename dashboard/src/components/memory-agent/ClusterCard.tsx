@@ -25,7 +25,10 @@ export function ClusterCard({ data, onOpen }: { data: ClusterCardData; onOpen: (
         <span className="min-w-0 truncate text-[13px] font-medium text-ink-1">{data.label}</span>
         <span
           className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-ink-2"
-          style={{ background: 'color-mix(in srgb, var(--sec-memory-agent) 12%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-memory-agent) 30%, transparent)' }}
+          style={{
+            background: 'color-mix(in srgb, var(--sec-memory-agent) 12%, transparent)',
+            boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-memory-agent) 30%, transparent)',
+          }}
         >
           {data.level}
         </span>
@@ -37,7 +40,10 @@ export function ClusterCard({ data, onOpen }: { data: ClusterCardData; onOpen: (
         <span>·</span>
         <span>{t('ma.clusters.members', { count: data.memberCount })}</span>
         {data.score != null && (
-          <span className="rounded-sm px-1.5 py-0.5 text-ink-2" style={{ background: 'var(--card-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+          <span
+            className="rounded-sm px-1.5 py-0.5 text-ink-2"
+            style={{ background: 'var(--card-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+          >
             {t('ma.clusters.score', { value: data.score.toFixed(2) })}
           </span>
         )}

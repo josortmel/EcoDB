@@ -130,6 +130,11 @@ jobs:
         if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
         run: npm run typecheck
 
+      # The same prettier and config as FarOS's app (#1361): prettier 3.9.10 pinned in package-lock.json.
+      - name: Format (prettier --check)
+        if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
+        run: npm run format:check
+
       # A green run has to say how many tests it ran: fewer than MIN_TESTS is red, so «no test files found» or a
       # filter that skips most of them can never pass as green.
       - name: Tests (vitest)

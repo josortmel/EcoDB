@@ -12,16 +12,16 @@
   --font-body: 'Hanken Grotesk', system-ui, sans-serif;
 
   /* Brand / semantic (theme-independent) — design.md §2.1 */
-  --accent: #f5631e;   /* primary signal orange */
+  --accent: #f5631e; /* primary signal orange */
   --accent-2: #ff8a4c; /* lighter orange (hover) */
-  --grn: #4e9e6a;      /* positive / ok */
-  --red: #de4630;      /* alert / negative */
+  --grn: #4e9e6a; /* positive / ok */
+  --red: #de4630; /* alert / negative */
 
   /* Geometry — design.md §2.6 */
   --r-xl: 26px; /* tray */
   --r-lg: 20px; /* card */
   --r-md: 13px; /* screen / inset */
-  --r-sm: 8px;  /* chip / slot */
+  --r-sm: 8px; /* chip / slot */
   --r-btn: 11px; /* button */
   --drawer-blur: 34px; /* §2.5 — 3rd depth layer (modal drawer) backdrop blur */
   --palette-saturate: 1.7; /* ⌘K palette sits at z-80 — a touch more saturation than the drawer */
@@ -84,16 +84,11 @@
   --card-spec: rgba(255, 255, 255, 0.95);
   --card-hairline: rgba(40, 38, 34, 0.08);
   --elev:
-    0 1.5px 0 rgba(255, 255, 255, 0.85) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.4) inset,
-    0 1px 2px rgba(50, 46, 40, 0.05),
-    0 10px 20px -10px rgba(50, 46, 40, 0.22),
-    0 26px 48px -22px rgba(50, 46, 40, 0.26);
+    0 1.5px 0 rgba(255, 255, 255, 0.85) inset, 0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+    0 1px 2px rgba(50, 46, 40, 0.05), 0 10px 20px -10px rgba(50, 46, 40, 0.22), 0 26px 48px -22px rgba(50, 46, 40, 0.26);
   --elev-hi:
-    0 1.5px 0 rgba(255, 255, 255, 0.9) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
-    0 14px 26px -10px rgba(50, 46, 40, 0.28),
-    0 34px 60px -24px rgba(50, 46, 40, 0.32);
+    0 1.5px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 14px 26px -10px rgba(50, 46, 40, 0.28), 0 34px 60px -24px rgba(50, 46, 40, 0.32);
 
   --ink-1: #1f1d1a;
   --ink-2: #5e584f;
@@ -139,15 +134,10 @@
   --card-spec: rgba(214, 228, 252, 0.2);
   --card-hairline: rgba(0, 0, 0, 0.42);
   --elev:
-    0 1px 0 rgba(206, 222, 250, 0.09) inset,
-    0 0 0 1px rgba(0, 0, 0, 0.42) inset,
-    0 1px 2px rgba(0, 0, 0, 0.45),
-    0 12px 24px -10px rgba(0, 0, 0, 0.6),
-    0 30px 56px -24px rgba(0, 0, 0, 0.66);
+    0 1px 0 rgba(206, 222, 250, 0.09) inset, 0 0 0 1px rgba(0, 0, 0, 0.42) inset, 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 12px 24px -10px rgba(0, 0, 0, 0.6), 0 30px 56px -24px rgba(0, 0, 0, 0.66);
   --elev-hi:
-    0 1px 0 rgba(206, 222, 250, 0.13) inset,
-    0 0 0 1px rgba(0, 0, 0, 0.46) inset,
-    0 16px 30px -10px rgba(0, 0, 0, 0.66),
+    0 1px 0 rgba(206, 222, 250, 0.13) inset, 0 0 0 1px rgba(0, 0, 0, 0.46) inset, 0 16px 30px -10px rgba(0, 0, 0, 0.66),
     0 40px 70px -26px rgba(0, 0, 0, 0.74);
 
   --ink-1: #eef1f7;

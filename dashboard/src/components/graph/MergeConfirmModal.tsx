@@ -19,7 +19,9 @@ export function MergeConfirmModal({ source, target, pending, onConfirm, onCancel
     <div className="absolute inset-0 z-40 grid place-items-center" style={{ background: 'rgba(10,8,6,0.45)' }}>
       <GlassCard className="flex w-[320px] max-w-[92%] flex-col gap-3 p-5">
         <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">{t('gph.ctx.merge')}</div>
-        <div className="text-[12.5px] leading-relaxed text-ink-1">{t('gph.merge.prompt', { source: source.name, target: target.name })}</div>
+        <div className="text-[12.5px] leading-relaxed text-ink-1">
+          {t('gph.merge.prompt', { source: source.name, target: target.name })}
+        </div>
         <label className="flex cursor-pointer items-start gap-2 font-mono text-[11px] leading-relaxed text-ink-2">
           <input
             type="checkbox"
@@ -38,7 +40,10 @@ export function MergeConfirmModal({ source, target, pending, onConfirm, onCancel
             disabled={pending}
             data-testid="gph-merge-confirm"
             className="flex-1 rounded-btn bg-btn-primary py-2.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-            style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+            style={{
+              boxShadow:
+                'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+            }}
           >
             {pending ? t('gph.merge.merging') : t('gph.merge.confirm')}
           </button>
@@ -47,7 +52,10 @@ export function MergeConfirmModal({ source, target, pending, onConfirm, onCancel
             onClick={onCancel}
             disabled={pending}
             className="rounded-btn px-4 py-2.5 font-body text-[12.5px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-            style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+            style={{
+              background: 'var(--field-bg)',
+              boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+            }}
           >
             {t('gph.merge.cancel')}
           </button>

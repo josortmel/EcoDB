@@ -26,7 +26,10 @@ function ViewError() {
   return (
     <div className="grid h-full place-items-center p-6">
       <GlassCard className="flex max-w-[420px] flex-col items-center gap-3 p-8 text-center">
-        <span className="h-[9px] w-[9px] rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 8px rgba(222,70,48,0.5)' }} />
+        <span
+          className="h-[9px] w-[9px] rounded-full"
+          style={{ background: 'var(--red)', boxShadow: '0 0 8px rgba(222,70,48,0.5)' }}
+        />
         <div className="font-mono text-[14px] text-ink-1">{t('shell.crashTitle')}</div>
         <div className="text-[12px] leading-relaxed text-ink-3">{t('shell.crashHint')}</div>
         <button
@@ -78,7 +81,10 @@ export function AppShell() {
     <>
       {/* Unified 14px gutter: nav rail, top bar, status bar and the card area all
           float over the backdrop with the same margin + tray radius (§1/§3). */}
-      <div className="grid h-screen w-screen gap-[14px] overflow-hidden p-[14px]" style={{ gridTemplateColumns: '222px 1fr' }}>
+      <div
+        className="grid h-screen w-screen gap-[14px] overflow-hidden p-[14px]"
+        style={{ gridTemplateColumns: '222px 1fr' }}
+      >
         <NavRail />
         <div className="flex min-h-0 min-w-0 flex-col gap-[14px]">
           <AppBar />

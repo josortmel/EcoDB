@@ -7,13 +7,50 @@ import { errMsg } from '../lib/errMsg';
 import { asArray } from '../lib/asArray';
 import { useToastStore } from '../stores/toast';
 import { useAuthMe } from '../hooks/auth';
-import { useGraphVocabulary, useEntityDictionary, useStopEntities, useSaveEntity, useDeleteEntity, useCreatePredicate, useUpdatePredicate, useDeletePredicate, PREDICATE_STATES, type VocabEntity, type VocabPredicate, type DictEntity, type StopEntity, type GraphVocabulary, type PredicateState } from '../hooks/settings';
+import {
+  useGraphVocabulary,
+  useEntityDictionary,
+  useStopEntities,
+  useSaveEntity,
+  useDeleteEntity,
+  useCreatePredicate,
+  useUpdatePredicate,
+  useDeletePredicate,
+  PREDICATE_STATES,
+  type VocabEntity,
+  type VocabPredicate,
+  type DictEntity,
+  type StopEntity,
+  type GraphVocabulary,
+  type PredicateState,
+} from '../hooks/settings';
 import { useMergeEntities, useUndoMerge, searchNodes, type NodeMatch } from '../hooks/ontology';
-import { useAliasCandidates, useReviewAliasCandidate, useScanAliasCandidates, type AliasItem, type AliasStatus, type AliasScanResponse } from '../hooks/inbox';
+import {
+  useAliasCandidates,
+  useReviewAliasCandidate,
+  useScanAliasCandidates,
+  type AliasItem,
+  type AliasStatus,
+  type AliasScanResponse,
+} from '../hooks/inbox';
 
 const ACCENT = 'var(--sec-ontology)'; // §2.9 ontology #8E78BC
 
-function SearchInput({ value, onChange, placeholder, onKeyDown, testid = 'ont-search', ariaLabel }: { value: string; onChange: (v: string) => void; placeholder: string; onKeyDown?: (e: ReactKeyboardEvent<HTMLInputElement>) => void; testid?: string; ariaLabel?: string }) {
+function SearchInput({
+  value,
+  onChange,
+  placeholder,
+  onKeyDown,
+  testid = 'ont-search',
+  ariaLabel,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  onKeyDown?: (e: ReactKeyboardEvent<HTMLInputElement>) => void;
+  testid?: string;
+  ariaLabel?: string;
+}) {
   const [focused, setFocused] = useState(false);
   return (
     <input
@@ -46,7 +83,10 @@ function DisabledBtn({ children }: { children: ReactNode }) {
       aria-disabled
       title={t('ont.noEndpoint')}
       className="rounded-btn px-4 py-2 font-body text-[12px] font-semibold text-ink-1 opacity-40"
-      style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+      style={{
+        background: 'var(--field-bg)',
+        boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+      }}
     >
       {children}
     </button>
@@ -55,7 +95,13 @@ function DisabledBtn({ children }: { children: ReactNode }) {
 
 function InlineWarn({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-2.5 flex items-start gap-2 rounded-md px-3 py-2" style={{ background: 'color-mix(in srgb, var(--red) 10%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 30%, transparent)' }}>
+    <div
+      className="mb-2.5 flex items-start gap-2 rounded-md px-3 py-2"
+      style={{
+        background: 'color-mix(in srgb, var(--red) 10%, transparent)',
+        boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 30%, transparent)',
+      }}
+    >
       <span className="mt-[3px] h-[6px] w-[6px] flex-none rounded-full" style={{ background: 'var(--red)' }} />
       <span className="text-[11.5px] leading-relaxed text-ink-1">{children}</span>
     </div>
@@ -74,13 +120,19 @@ function StateWrap({
   const { t } = useTranslation();
   const is403 = query.error instanceof ApiError && query.error.status === 403;
   if (!isAdmin || is403) {
-    return <div className="grid place-items-center py-16 font-mono text-[12.5px] text-ink-3">{t('ont.limitedAccess')}</div>;
+    return (
+      <div className="grid place-items-center py-16 font-mono text-[12.5px] text-ink-3">{t('ont.limitedAccess')}</div>
+    );
   }
   if (query.isPending) {
     return (
       <div className="flex flex-col gap-2.5 py-2">
         {[0, 1, 2, 3, 4].map((i) => (
-          <span key={i} className="h-[13px] animate-pulse rounded-sm" style={{ background: 'var(--inset)', width: `${90 - i * 8}%` }} />
+          <span
+            key={i}
+            className="h-[13px] animate-pulse rounded-sm"
+            style={{ background: 'var(--inset)', width: `${90 - i * 8}%` }}
+          />
         ))}
       </div>
     );
@@ -88,9 +140,16 @@ function StateWrap({
   if (query.isError) {
     return (
       <div className="flex flex-col items-center gap-2 py-12 text-center">
-        <span className="h-[7px] w-[7px] rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }} />
+        <span
+          className="h-[7px] w-[7px] rounded-full"
+          style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }}
+        />
         <span className="font-mono text-[12px] text-ink-2">{t('ont.error')}</span>
-        <button type="button" onClick={() => void query.refetch()} className="font-mono text-[12px] text-ink-1 underline underline-offset-2">
+        <button
+          type="button"
+          onClick={() => void query.refetch()}
+          className="font-mono text-[12px] text-ink-1 underline underline-offset-2"
+        >
           {t('ont.retry')}
         </button>
       </div>
@@ -103,7 +162,11 @@ function Marker({ label, color }: { label: string; color: string }) {
   return (
     <span
       className="flex-none rounded-sm px-1.5 py-0.5 font-mono text-[9.5px]"
-      style={{ color, background: `color-mix(in srgb, ${color} 12%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${color} 32%, transparent)` }}
+      style={{
+        color,
+        background: `color-mix(in srgb, ${color} 12%, transparent)`,
+        boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${color} 32%, transparent)`,
+      }}
     >
       {label}
     </span>
@@ -216,7 +279,9 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
               ? {
                   ...old,
                   // Match name AND type — names repeat across types (Person:John ≠ Organization:John).
-                  entities: old.entities.filter((e) => !(e.name.toLowerCase() === entity.name.toLowerCase() && e.type === entity.type)),
+                  entities: old.entities.filter(
+                    (e) => !(e.name.toLowerCase() === entity.name.toLowerCase() && e.type === entity.type),
+                  ),
                   entity_count: Math.max(0, old.entity_count - 1),
                 }
               : old,
@@ -247,18 +312,32 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
-        <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }} />
+      <div
+        className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]"
+        style={{ color: ACCENT }}
+      >
+        <span
+          className="h-[7px] w-[7px] flex-none rounded-full"
+          style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }}
+        />
         {entity.type}
       </div>
       <div className="mt-2 break-words text-[18px] font-semibold leading-tight text-ink-1">{entity.name}</div>
 
       <div className="mt-4 grid grid-cols-1 gap-2.5">
-        <div className="rounded-md p-3" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+        <div
+          className="rounded-md p-3"
+          style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+        >
           <div className="font-mono text-[12.5px] text-ink-1">{entity.type}</div>
-          <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{t('ont.typeLabel')}</div>
+          <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">
+            {t('ont.typeLabel')}
+          </div>
         </div>
-        <div className="rounded-md p-3" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+        <div
+          className="rounded-md p-3"
+          style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+        >
           <div className="font-mono text-[12.5px] text-ink-1">{status}</div>
           <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{t('ont.status')}</div>
         </div>
@@ -267,7 +346,9 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
       {/* Target picker — only in pick mode, fills the middle. */}
       {mode === 'pick' && (
         <div className="mt-4 flex min-h-0 flex-1 flex-col">
-          <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">{t('ont.mergeFlow.pickTitle', { source: entity.name })}</div>
+          <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3">
+            {t('ont.mergeFlow.pickTitle', { source: entity.name })}
+          </div>
           <div className="flex gap-2">
             <div className="min-w-0 flex-1">
               <SearchInput
@@ -309,7 +390,11 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
                   className="flex w-full items-center gap-2 border-b border-[var(--card-hairline)] px-2.5 py-2 text-left transition-colors last:border-0 hover:bg-[var(--inset)]"
                 >
                   <span className="min-w-0 flex-1 truncate text-[12.5px] text-ink-1">{m.name}</span>
-                  {m.similarity != null && <span className="flex-none font-mono text-[9.5px] tabular-nums text-ink-3">{t('ont.mergeFlow.similarity')} {m.similarity.toFixed(2)}</span>}
+                  {m.similarity != null && (
+                    <span className="flex-none font-mono text-[9.5px] tabular-nums text-ink-3">
+                      {t('ont.mergeFlow.similarity')} {m.similarity.toFixed(2)}
+                    </span>
+                  )}
                 </button>
               ))
             )}
@@ -324,7 +409,9 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
       {/* Footer: confirm / merged / pick-cancel / view actions */}
       {mode === 'confirm' && target ? (
         <div className="flex flex-col gap-2.5">
-          <span className="font-mono text-[11.5px] leading-relaxed text-ink-1">{t('ont.mergeFlow.confirmPrompt', { source: entity.name, target: target.name })}</span>
+          <span className="font-mono text-[11.5px] leading-relaxed text-ink-1">
+            {t('ont.mergeFlow.confirmPrompt', { source: entity.name, target: target.name })}
+          </span>
           <label className="flex cursor-pointer items-start gap-2 font-mono text-[11px] leading-relaxed text-ink-2">
             <input
               type="checkbox"
@@ -343,7 +430,10 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
               disabled={submitting}
               data-testid="ont-merge-confirm"
               className="flex-1 rounded-btn bg-btn-primary py-2.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-              style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+              style={{
+                boxShadow:
+                  'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+              }}
             >
               {submitting ? t('ont.mergeFlow.merging') : t('ont.mergeFlow.confirmMerge')}
             </button>
@@ -352,7 +442,10 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
               onClick={() => setMode('pick')}
               disabled={submitting}
               className="rounded-btn px-4 py-2.5 font-body text-[12px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-              style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+              style={{
+                background: 'var(--field-bg)',
+                boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+              }}
             >
               {t('ont.mergeFlow.back')}
             </button>
@@ -363,7 +456,10 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
           type="button"
           onClick={cancelMerge}
           className="mt-2 rounded-btn px-4 py-2 font-body text-[12px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)]"
-          style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+          style={{
+            background: 'var(--field-bg)',
+            boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+          }}
         >
           {t('ont.mergeFlow.cancel')}
         </button>
@@ -376,7 +472,10 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
             disabled={undo.isPending}
             data-testid="ont-merge-undo"
             className="rounded-btn px-4 py-2.5 font-body text-[12px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-            style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+            style={{
+              background: 'var(--field-bg)',
+              boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+            }}
           >
             {undo.isPending ? t('ont.mergeFlow.undoing') : t('ont.mergeFlow.undo')}
           </button>
@@ -389,7 +488,10 @@ function EntityDetail({ entity, inDict, isStop }: { entity: VocabEntity; inDict:
             disabled={busy}
             data-testid="ont-merge"
             className="flex-1 rounded-btn bg-btn-primary py-2.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-            style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+            style={{
+              boxShadow:
+                'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+            }}
           >
             {t('ont.merge')}
           </button>
@@ -440,7 +542,19 @@ function EntitiesTab({ isAdmin }: { isAdmin: boolean }) {
               onClick={() => setType(null)}
               aria-pressed={type === null}
               className="rounded-[20px] px-2.5 py-1 font-mono text-[10px] transition-colors"
-              style={type === null ? { color: ACCENT, background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)' } : { color: 'var(--ink-3)', background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+              style={
+                type === null
+                  ? {
+                      color: ACCENT,
+                      background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)',
+                      boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)',
+                    }
+                  : {
+                      color: 'var(--ink-3)',
+                      background: 'var(--inset)',
+                      boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                    }
+              }
             >
               {t('ont.allTypes')}
             </button>
@@ -452,7 +566,19 @@ function EntitiesTab({ isAdmin }: { isAdmin: boolean }) {
                 onClick={() => setType(type === ty ? null : ty)}
                 aria-pressed={type === ty}
                 className="rounded-[20px] px-2.5 py-1 font-mono text-[10px] transition-colors"
-                style={type === ty ? { color: ACCENT, background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)' } : { color: 'var(--ink-3)', background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                style={
+                  type === ty
+                    ? {
+                        color: ACCENT,
+                        background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)',
+                        boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)',
+                      }
+                    : {
+                        color: 'var(--ink-3)',
+                        background: 'var(--inset)',
+                        boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                      }
+                }
               >
                 {ty} <span className="text-ink-3">{n}</span>
               </button>
@@ -476,7 +602,9 @@ function EntitiesTab({ isAdmin }: { isAdmin: boolean }) {
                     data-testid="ont-entity"
                     onClick={() => setSelectedKey(entityKey(e))}
                     className="flex w-full items-center gap-2.5 border-b border-[var(--card-hairline)] px-2.5 py-2.5 text-left transition-colors last:border-0 hover:bg-[var(--inset)]"
-                    style={active ? { background: 'color-mix(in srgb, var(--sec-ontology) 12%, transparent)' } : undefined}
+                    style={
+                      active ? { background: 'color-mix(in srgb, var(--sec-ontology) 12%, transparent)' } : undefined
+                    }
                   >
                     <span className="min-w-0 flex-1 truncate text-[12.5px] text-ink-1">{e.name}</span>
                     {inDict && <Marker label={t('ont.inDictionary')} color="var(--sec-explorer)" />}
@@ -492,9 +620,16 @@ function EntitiesTab({ isAdmin }: { isAdmin: boolean }) {
         {/* DETAIL */}
         <GlassCard className="flex max-h-[calc(100vh-250px)] flex-col p-[18px]">
           {selected ? (
-            <EntityDetail key={entityKey(selected)} entity={selected} inDict={dictSet.has(selected.name.toLowerCase())} isStop={stopSet.has(selected.name.toLowerCase())} />
+            <EntityDetail
+              key={entityKey(selected)}
+              entity={selected}
+              inDict={dictSet.has(selected.name.toLowerCase())}
+              isStop={stopSet.has(selected.name.toLowerCase())}
+            />
           ) : (
-            <div className="grid h-full place-items-center px-6 text-center font-mono text-[12px] text-ink-3">{t('ont.selectPrompt')}</div>
+            <div className="grid h-full place-items-center px-6 text-center font-mono text-[12px] text-ink-3">
+              {t('ont.selectPrompt')}
+            </div>
           )}
         </GlassCard>
       </div>
@@ -522,7 +657,9 @@ function PredicatesTab({ isAdmin }: { isAdmin: boolean }) {
   const predicates = asArray<VocabPredicate>(vocab.data?.predicates);
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return predicates.filter((p) => !needle || p.name.toLowerCase().includes(needle) || p.description.toLowerCase().includes(needle));
+    return predicates.filter(
+      (p) => !needle || p.name.toLowerCase().includes(needle) || p.description.toLowerCase().includes(needle),
+    );
   }, [predicates, q]);
 
   const busy = create.isPending || update.isPending;
@@ -537,9 +674,15 @@ function PredicatesTab({ isAdmin }: { isAdmin: boolean }) {
     if (!name.trim() || busy) return;
     const onErr = (err: unknown) => toast(errMsg(err, t, t('ont.pred.failed')));
     if (editing) {
-      update.mutate({ name: editing, body: { description: desc.trim(), state: pstate } }, { onSuccess: reset, onError: onErr });
+      update.mutate(
+        { name: editing, body: { description: desc.trim(), state: pstate } },
+        { onSuccess: reset, onError: onErr },
+      );
     } else {
-      create.mutate({ name: name.trim(), description: desc.trim(), state: pstate }, { onSuccess: reset, onError: onErr });
+      create.mutate(
+        { name: name.trim(), description: desc.trim(), state: pstate },
+        { onSuccess: reset, onError: onErr },
+      );
     }
   };
   const onEdit = (p: VocabPredicate) => {
@@ -566,8 +709,22 @@ function PredicatesTab({ isAdmin }: { isAdmin: boolean }) {
     <StateWrap query={vocab} isAdmin={isAdmin}>
       <GlassCard className="flex max-h-[calc(100vh-250px)] flex-col p-3">
         <form onSubmit={onSubmit} className="mb-2.5 flex flex-wrap items-center gap-2">
-          <div className="min-w-[130px] flex-1"><SearchInput value={name} onChange={editing ? () => {} : setName} placeholder={t('ont.pred.name')} testid="ont-pred-name" /></div>
-          <div className="min-w-[160px] flex-[1.6]"><SearchInput value={desc} onChange={setDesc} placeholder={t('ont.pred.description')} testid="ont-pred-desc" /></div>
+          <div className="min-w-[130px] flex-1">
+            <SearchInput
+              value={name}
+              onChange={editing ? () => {} : setName}
+              placeholder={t('ont.pred.name')}
+              testid="ont-pred-name"
+            />
+          </div>
+          <div className="min-w-[160px] flex-[1.6]">
+            <SearchInput
+              value={desc}
+              onChange={setDesc}
+              placeholder={t('ont.pred.description')}
+              testid="ont-pred-desc"
+            />
+          </div>
           <select
             value={pstate}
             onChange={(e) => setPstate(e.target.value as PredicateState)}
@@ -592,7 +749,12 @@ function PredicatesTab({ isAdmin }: { isAdmin: boolean }) {
             {editing ? t('ont.pred.update') : t('ont.pred.add')}
           </button>
           {editing && (
-            <button type="button" onClick={reset} className="flex-none rounded-btn px-3 py-2 font-mono text-[11px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+            <button
+              type="button"
+              onClick={reset}
+              className="flex-none rounded-btn px-3 py-2 font-mono text-[11px] text-ink-2"
+              style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+            >
               {t('ont.pred.cancel')}
             </button>
           )}
@@ -604,11 +766,25 @@ function PredicatesTab({ isAdmin }: { isAdmin: boolean }) {
             <div className="grid place-items-center py-10 font-mono text-[12px] text-ink-3">{t('ont.empty')}</div>
           ) : (
             filtered.map((p) => (
-              <div key={p.name} data-testid="ont-predicate" className="flex items-center gap-3 border-b border-[var(--card-hairline)] px-2.5 py-2.5 last:border-0">
-                <span className="h-[6px] w-[6px] flex-none rounded-full" style={{ background: ACCENT, boxShadow: `0 0 6px ${ACCENT}` }} />
-                <span className="flex-none truncate font-mono text-[12.5px] text-ink-1" style={{ maxWidth: 190 }}>{p.name}</span>
+              <div
+                key={p.name}
+                data-testid="ont-predicate"
+                className="flex items-center gap-3 border-b border-[var(--card-hairline)] px-2.5 py-2.5 last:border-0"
+              >
+                <span
+                  className="h-[6px] w-[6px] flex-none rounded-full"
+                  style={{ background: ACCENT, boxShadow: `0 0 6px ${ACCENT}` }}
+                />
+                <span className="flex-none truncate font-mono text-[12.5px] text-ink-1" style={{ maxWidth: 190 }}>
+                  {p.name}
+                </span>
                 <span className="min-w-0 flex-1 truncate text-[12px] text-ink-3">{p.description}</span>
-                <button type="button" onClick={() => onEdit(p)} className="flex-none rounded-sm px-2 py-1 font-mono text-[10.5px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+                <button
+                  type="button"
+                  onClick={() => onEdit(p)}
+                  className="flex-none rounded-sm px-2 py-1 font-mono text-[10.5px] text-ink-2"
+                  style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                >
                   {t('ont.pred.edit')}
                 </button>
                 <button
@@ -617,7 +793,10 @@ function PredicatesTab({ isAdmin }: { isAdmin: boolean }) {
                   disabled={del.isPending}
                   data-testid="ont-pred-delete"
                   className="flex-none rounded-sm px-2 py-1 font-mono text-[10.5px] text-red disabled:opacity-50"
-                  style={{ background: 'color-mix(in srgb, var(--red) 12%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 38%, transparent)' }}
+                  style={{
+                    background: 'color-mix(in srgb, var(--red) 12%, transparent)',
+                    boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 38%, transparent)',
+                  }}
                 >
                   {confirmName === p.name ? t('set.confirmDelete') : t('ont.pred.delete')}
                 </button>
@@ -654,11 +833,17 @@ function AliasScanPanel() {
     setLastOp(dry ? 'preview' : 'scan'); // H1: show the loading label only on the clicked button
     setResult(null); // BC1: drop a prior result so a failed new scan can't show stale numbers
     scan.mutate(
-      { threshold, max_per_name: maxPerName, ...(nameFilter.trim() ? { name_filter: nameFilter.trim() } : {}), dry_run: dry },
+      {
+        threshold,
+        max_per_name: maxPerName,
+        ...(nameFilter.trim() ? { name_filter: nameFilter.trim() } : {}),
+        dry_run: dry,
+      },
       {
         onSuccess: (res) => {
           setResult({ res, preview: dry });
-          if (!dry) toast(t('ont.aliasScan.result', { found: res.found, inserted: res.inserted, updated: res.updated }));
+          if (!dry)
+            toast(t('ont.aliasScan.result', { found: res.found, inserted: res.inserted, updated: res.updated }));
         },
         onError: (e) => toast(errMsg(e, t, t('ont.aliasScan.failed'))),
       },
@@ -669,14 +854,22 @@ function AliasScanPanel() {
 
   return (
     <GlassCard className="flex flex-col gap-3 p-3">
-      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
-        <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }} />
+      <div
+        className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]"
+        style={{ color: ACCENT }}
+      >
+        <span
+          className="h-[7px] w-[7px] flex-none rounded-full"
+          style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}` }}
+        />
         {t('ont.aliasScan.title')}
       </div>
 
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between">
-          <label htmlFor="alias-threshold" className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{t('ont.aliasScan.threshold')}</label>
+          <label htmlFor="alias-threshold" className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
+            {t('ont.aliasScan.threshold')}
+          </label>
           <span className="font-mono text-[13px] tabular-nums text-ink-1">{threshold.toFixed(2)}</span>
         </div>
         <input
@@ -691,12 +884,16 @@ function AliasScanPanel() {
           className="w-full"
           style={{ accentColor: 'var(--sec-ontology)' }}
         />
-        <span className="font-mono text-[9.5px] text-ink-3">{threshold < 0.6 ? t('ont.aliasScan.noiseHint') : t('ont.aliasScan.thresholdHint')}</span>
+        <span className="font-mono text-[9.5px] text-ink-3">
+          {threshold < 0.6 ? t('ont.aliasScan.noiseHint') : t('ont.aliasScan.thresholdHint')}
+        </span>
       </div>
 
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex flex-col gap-1">
-          <label htmlFor="alias-maxpername" className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">{t('ont.aliasScan.maxPerName')}</label>
+          <label htmlFor="alias-maxpername" className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
+            {t('ont.aliasScan.maxPerName')}
+          </label>
           <input
             id="alias-maxpername"
             type="number"
@@ -706,11 +903,20 @@ function AliasScanPanel() {
             onChange={(e) => setMaxPerName(Math.min(10, Math.max(1, Math.round(Number(e.target.value) || 1))))}
             data-testid="alias-scan-maxpername"
             className="w-[64px] rounded-md px-2.5 py-2 font-mono text-[12px] text-ink-1 outline-none"
-            style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 3px var(--inset), inset 0 0 0 1px var(--card-hairline)' }}
+            style={{
+              background: 'var(--field-bg)',
+              boxShadow: 'inset 0 1px 3px var(--inset), inset 0 0 0 1px var(--card-hairline)',
+            }}
           />
         </div>
         <div className="min-w-[140px] flex-1">
-          <SearchInput value={nameFilter} onChange={setNameFilter} placeholder={t('ont.aliasScan.nameFilter')} ariaLabel={t('ont.aliasScan.nameFilter')} testid="alias-scan-filter" />
+          <SearchInput
+            value={nameFilter}
+            onChange={setNameFilter}
+            placeholder={t('ont.aliasScan.nameFilter')}
+            ariaLabel={t('ont.aliasScan.nameFilter')}
+            testid="alias-scan-filter"
+          />
         </div>
       </div>
 
@@ -721,7 +927,10 @@ function AliasScanPanel() {
           disabled={busy}
           data-testid="alias-scan-preview"
           className="rounded-btn px-3.5 py-2 font-body text-[12px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-          style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}
+          style={{
+            background: 'var(--field-bg)',
+            boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+          }}
         >
           {busy && lastOp === 'preview' ? t('ont.aliasScan.previewing') : t('ont.aliasScan.preview')}
         </button>
@@ -731,31 +940,54 @@ function AliasScanPanel() {
           disabled={busy}
           data-testid="alias-scan-run"
           className="rounded-btn bg-btn-primary px-4 py-2 font-body text-[12px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-          style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+          style={{
+            boxShadow:
+              'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+          }}
         >
           {busy && lastOp === 'scan' ? t('ont.aliasScan.scanning') : t('ont.aliasScan.scan')}
         </button>
       </div>
 
       {result && (
-        <div className="flex flex-col gap-1.5 rounded-md p-2.5" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+        <div
+          className="flex flex-col gap-1.5 rounded-md p-2.5"
+          style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+        >
           <span className="font-mono text-[11.5px] text-ink-1">
             {result.preview
-              ? t('ont.aliasScan.previewResult', { found: result.res.found, inserted: result.res.inserted, updated: result.res.updated })
-              : t('ont.aliasScan.result', { found: result.res.found, inserted: result.res.inserted, updated: result.res.updated })}
+              ? t('ont.aliasScan.previewResult', {
+                  found: result.res.found,
+                  inserted: result.res.inserted,
+                  updated: result.res.updated,
+                })
+              : t('ont.aliasScan.result', {
+                  found: result.res.found,
+                  inserted: result.res.inserted,
+                  updated: result.res.updated,
+                })}
           </span>
-          <span className="font-mono text-[10px] text-ink-3">{t('ont.aliasScan.totalPending', { count: result.res.total_pending })}</span>
+          <span className="font-mono text-[10px] text-ink-3">
+            {t('ont.aliasScan.totalPending', { count: result.res.total_pending })}
+          </span>
           {result.preview && preview.length > 0 && (
             <div className="mt-1 flex flex-col gap-1">
               {preview.slice(0, 6).map((c, i) => (
-                <div key={`${c.source_name}-${c.target_node_id}-${i}`} className="flex items-center gap-1.5 font-mono text-[10.5px] text-ink-2">
+                <div
+                  key={`${c.source_name}-${c.target_node_id}-${i}`}
+                  className="flex items-center gap-1.5 font-mono text-[10.5px] text-ink-2"
+                >
                   <span className="min-w-0 truncate">{c.source_name}</span>
                   <span className="flex-none text-ink-3">→</span>
                   <span className="min-w-0 truncate">{c.target_node_name ?? `#${c.target_node_id}`}</span>
                   <span className="flex-none tabular-nums text-ink-3">{c.confidence.toFixed(2)}</span>
                 </div>
               ))}
-              {preview.length > 6 && <span className="font-mono text-[9.5px] text-ink-3">{t('ont.aliasScan.more', { count: preview.length - 6 })}</span>}
+              {preview.length > 6 && (
+                <span className="font-mono text-[9.5px] text-ink-3">
+                  {t('ont.aliasScan.more', { count: preview.length - 6 })}
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -814,8 +1046,16 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
               className="rounded-[20px] px-3 py-1 font-mono text-[10.5px] transition-colors"
               style={
                 status === s
-                  ? { color: ACCENT, background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)' }
-                  : { color: 'var(--ink-3)', background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }
+                  ? {
+                      color: ACCENT,
+                      background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)',
+                      boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)',
+                    }
+                  : {
+                      color: 'var(--ink-3)',
+                      background: 'var(--inset)',
+                      boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                    }
               }
             >
               {t(`ont.aliasReview.status.${s}`)}
@@ -827,33 +1067,66 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
 
         <GlassCard className="flex max-h-[calc(100vh-340px)] flex-col p-3">
           {items.length === 0 ? (
-            <div className="grid place-items-center py-12 font-mono text-[12.5px] text-ink-3">{isPending ? t('ont.aliasReview.empty') : t('ont.aliasReview.emptyResolved')}</div>
+            <div className="grid place-items-center py-12 font-mono text-[12.5px] text-ink-3">
+              {isPending ? t('ont.aliasReview.empty') : t('ont.aliasReview.emptyResolved')}
+            </div>
           ) : (
             <div role="list" className="min-h-0 flex-1 overflow-y-auto">
               {items.map((a) => {
                 const survivor = reverse ? a.source_name : a.target_node_name;
                 const absorbed = reverse ? a.target_node_name : a.source_name;
                 return (
-                  <div key={a.id} data-testid="ont-alias" className="border-b border-[var(--card-hairline)] px-2.5 py-3 last:border-0">
+                  <div
+                    key={a.id}
+                    data-testid="ont-alias"
+                    className="border-b border-[var(--card-hairline)] px-2.5 py-3 last:border-0"
+                  >
                     <div className="flex items-center gap-2">
                       <span className="min-w-0 truncate text-[13px] text-ink-1">{a.source_name}</span>
                       <span className="flex-none text-ink-3">→</span>
                       <span className="min-w-0 truncate text-[13px] text-ink-1">{a.target_node_name}</span>
-                      {!isPending && <Marker label={t(`ont.aliasReview.status.${a.status === 'rejected' ? 'rejected' : 'approved'}`)} color={a.status === 'rejected' ? 'var(--red)' : 'var(--grn)'} />}
+                      {!isPending && (
+                        <Marker
+                          label={t(`ont.aliasReview.status.${a.status === 'rejected' ? 'rejected' : 'approved'}`)}
+                          color={a.status === 'rejected' ? 'var(--red)' : 'var(--grn)'}
+                        />
+                      )}
                     </div>
                     <div className="mt-1 flex items-center gap-3 font-mono text-[10px] text-ink-3">
-                      <span>{t('ont.aliasReview.confidence')} {a.confidence.toFixed(2)}</span>
-                      <span>{t('ont.aliasReview.occurrences')} {a.occurrences}</span>
+                      <span>
+                        {t('ont.aliasReview.confidence')} {a.confidence.toFixed(2)}
+                      </span>
+                      <span>
+                        {t('ont.aliasReview.occurrences')} {a.occurrences}
+                      </span>
                     </div>
                     {isPending && (
                       <div className="mt-2.5">
                         {confirmId === a.id ? (
                           <div className="flex flex-col gap-2.5">
-                            <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-3">{t('ont.aliasReview.direction.label')}</span>
+                            <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-3">
+                              {t('ont.aliasReview.direction.label')}
+                            </span>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-sm px-2 py-1 font-mono text-[11.5px] text-ink-1" style={{ background: 'color-mix(in srgb, var(--red) 12%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 32%, transparent)' }}>{absorbed}</span>
+                              <span
+                                className="rounded-sm px-2 py-1 font-mono text-[11.5px] text-ink-1"
+                                style={{
+                                  background: 'color-mix(in srgb, var(--red) 12%, transparent)',
+                                  boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 32%, transparent)',
+                                }}
+                              >
+                                {absorbed}
+                              </span>
                               <span className="flex-none text-ink-3">→</span>
-                              <span className="rounded-sm px-2 py-1 font-mono text-[11.5px] text-ink-1" style={{ background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)' }}>{survivor}</span>
+                              <span
+                                className="rounded-sm px-2 py-1 font-mono text-[11.5px] text-ink-1"
+                                style={{
+                                  background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)',
+                                  boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)',
+                                }}
+                              >
+                                {survivor}
+                              </span>
                               <button
                                 type="button"
                                 onClick={() => setReverse((r) => !r)}
@@ -863,15 +1136,26 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
                                 className="flex-none rounded-md px-2.5 py-1.5 font-mono text-[10.5px] transition-colors disabled:opacity-50"
                                 style={
                                   reverse
-                                    ? { color: 'var(--sec-ontology)', background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)' }
-                                    : { color: 'var(--ink-2)', background: 'var(--field-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }
+                                    ? {
+                                        color: 'var(--sec-ontology)',
+                                        background: 'color-mix(in srgb, var(--sec-ontology) 14%, transparent)',
+                                        boxShadow:
+                                          'inset 0 0 0 1px color-mix(in srgb, var(--sec-ontology) 38%, transparent)',
+                                      }
+                                    : {
+                                        color: 'var(--ink-2)',
+                                        background: 'var(--field-bg)',
+                                        boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                                      }
                                 }
                               >
                                 ⇄ {t('ont.aliasReview.direction.invert')}
                               </button>
                             </div>
                             <span className="font-mono text-[11px] leading-relaxed text-ink-1">
-                              <span className="text-ink-3">{t('ont.aliasReview.direction.survives')}:</span> {survivor} · <span className="text-ink-3">{t('ont.aliasReview.direction.absorbed')}:</span> {absorbed}
+                              <span className="text-ink-3">{t('ont.aliasReview.direction.survives')}:</span> {survivor}{' '}
+                              · <span className="text-ink-3">{t('ont.aliasReview.direction.absorbed')}:</span>{' '}
+                              {absorbed}
                             </span>
                             <div className="flex gap-2">
                               <button
@@ -880,7 +1164,10 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
                                 disabled={acting}
                                 data-testid="ont-alias-confirm"
                                 className="rounded-btn bg-btn-primary px-3.5 py-2 font-body text-[12px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-                                style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+                                style={{
+                                  boxShadow:
+                                    'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+                                }}
                               >
                                 {t('ont.aliasReview.confirmMerge')}
                               </button>
@@ -892,7 +1179,10 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
                                 }}
                                 disabled={acting}
                                 className="rounded-btn px-3.5 py-2 font-body text-[12px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-                                style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                                style={{
+                                  background: 'var(--field-bg)',
+                                  boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                                }}
                               >
                                 {t('ont.aliasReview.cancel')}
                               </button>
@@ -906,7 +1196,10 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
                               disabled={acting}
                               data-testid="ont-alias-approve"
                               className="rounded-btn bg-btn-primary px-3.5 py-2 font-body text-[12px] font-semibold text-white transition-[filter] hover:brightness-105 disabled:opacity-50"
-                              style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)' }}
+                              style={{
+                                boxShadow:
+                                  'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45), 0 5px 14px -5px rgba(180,82,48,0.45)',
+                              }}
                             >
                               {t('ont.aliasReview.approve')}
                             </button>
@@ -916,7 +1209,10 @@ function AliasesTab({ isAdmin }: { isAdmin: boolean }) {
                               disabled={acting}
                               data-testid="ont-alias-reject"
                               className="rounded-btn px-3.5 py-2 font-body text-[12px] font-semibold text-ink-1 transition-colors hover:bg-[var(--inset)] disabled:opacity-50"
-                              style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                              style={{
+                                background: 'var(--field-bg)',
+                                boxShadow: 'inset 0 0 0 1px var(--card-hairline)',
+                              }}
                             >
                               {t('ont.aliasReview.reject')}
                             </button>
@@ -958,7 +1254,9 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
   const stopSet = useMemo(() => new Set(asArray<StopEntity>(stop.data).map((s) => s.name.toLowerCase())), [stop.data]);
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return entries.filter((e) => !needle || e.name.toLowerCase().includes(needle) || e.entity_type.toLowerCase().includes(needle));
+    return entries.filter(
+      (e) => !needle || e.name.toLowerCase().includes(needle) || e.entity_type.toLowerCase().includes(needle),
+    );
   }, [entries, q]);
   const selected = filtered.find((e) => e.id === selectedId) ?? null;
 
@@ -972,7 +1270,10 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
     e.preventDefault();
     if (!name.trim() || !type.trim() || save.isPending) return;
     // notes sent as a (possibly empty) string so a PUT can clear existing notes.
-    save.mutate({ id: editId ?? undefined, body: { name: name.trim(), entity_type: type.trim(), notes: notes.trim() } }, { onSuccess: reset });
+    save.mutate(
+      { id: editId ?? undefined, body: { name: name.trim(), entity_type: type.trim(), notes: notes.trim() } },
+      { onSuccess: reset },
+    );
   };
   const onEdit = (en: DictEntity) => {
     setEditId(en.id);
@@ -986,7 +1287,13 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
       setConfirmId(id);
       return;
     }
-    del.mutate(id, { onSuccess: () => setConfirmId(null), onError: () => { setConfirmId(null); toast(t('set.deleteFailed')); } });
+    del.mutate(id, {
+      onSuccess: () => setConfirmId(null),
+      onError: () => {
+        setConfirmId(null);
+        toast(t('set.deleteFailed'));
+      },
+    });
   };
 
   return (
@@ -995,9 +1302,20 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
         {/* LIST + CRUD */}
         <GlassCard className="flex max-h-[calc(100vh-250px)] flex-col p-3">
           <form onSubmit={onSubmit} className="mb-2.5 flex flex-wrap gap-2">
-            <div className="min-w-[110px] flex-1"><SearchInput value={name} onChange={setName} placeholder={t('set.dict.name')} testid="ont-dict-name" /></div>
-            <div className="min-w-[90px] flex-1"><SearchInput value={type} onChange={setType} placeholder={t('set.dict.type')} testid="ont-dict-type" /></div>
-            <div className="min-w-[120px] flex-[1.4]"><SearchInput value={notes} onChange={setNotes} placeholder={t('set.dict.notes')} testid="ont-dict-notes" /></div>
+            <div className="min-w-[110px] flex-1">
+              <SearchInput value={name} onChange={setName} placeholder={t('set.dict.name')} testid="ont-dict-name" />
+            </div>
+            <div className="min-w-[90px] flex-1">
+              <SearchInput value={type} onChange={setType} placeholder={t('set.dict.type')} testid="ont-dict-type" />
+            </div>
+            <div className="min-w-[120px] flex-[1.4]">
+              <SearchInput
+                value={notes}
+                onChange={setNotes}
+                placeholder={t('set.dict.notes')}
+                testid="ont-dict-notes"
+              />
+            </div>
             <button
               type="submit"
               disabled={save.isPending || !name.trim() || !type.trim()}
@@ -1008,7 +1326,12 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
               {editId == null ? t('set.dict.add') : t('set.dict.update')}
             </button>
             {editId != null && (
-              <button type="button" onClick={reset} className="flex-none rounded-btn px-3 py-2 font-mono text-[11px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+              <button
+                type="button"
+                onClick={reset}
+                className="flex-none rounded-btn px-3 py-2 font-mono text-[11px] text-ink-2"
+                style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+              >
                 {t('set.dict.cancel')}
               </button>
             )}
@@ -1026,13 +1349,24 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
                     key={en.id}
                     data-testid="ont-dict-row"
                     className="flex items-center gap-2 border-b border-[var(--card-hairline)] px-2.5 py-2.5 last:border-0"
-                    style={active ? { background: 'color-mix(in srgb, var(--sec-ontology) 12%, transparent)' } : undefined}
+                    style={
+                      active ? { background: 'color-mix(in srgb, var(--sec-ontology) 12%, transparent)' } : undefined
+                    }
                   >
-                    <button type="button" onClick={() => setSelectedId(en.id)} className="min-w-0 flex-1 truncate text-left text-[12.5px] text-ink-1">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(en.id)}
+                      className="min-w-0 flex-1 truncate text-left text-[12.5px] text-ink-1"
+                    >
                       {en.name}
                     </button>
                     <span className="flex-none font-mono text-[9.5px] text-ink-3">{en.entity_type}</span>
-                    <button type="button" onClick={() => onEdit(en)} className="flex-none rounded-sm px-2 py-1 font-mono text-[10.5px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+                    <button
+                      type="button"
+                      onClick={() => onEdit(en)}
+                      className="flex-none rounded-sm px-2 py-1 font-mono text-[10.5px] text-ink-2"
+                      style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                    >
                       {t('set.dict.edit')}
                     </button>
                     <button
@@ -1041,7 +1375,10 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
                       disabled={del.isPending}
                       data-testid="ont-dict-delete"
                       className="flex-none rounded-sm px-2 py-1 font-mono text-[10.5px] text-red disabled:opacity-50"
-                      style={{ background: 'color-mix(in srgb, var(--red) 12%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 38%, transparent)' }}
+                      style={{
+                        background: 'color-mix(in srgb, var(--red) 12%, transparent)',
+                        boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--red) 38%, transparent)',
+                      }}
                     >
                       {confirmId === en.id ? t('set.confirmDelete') : t('set.dict.delete')}
                     </button>
@@ -1055,9 +1392,16 @@ function DictionaryTab({ isAdmin }: { isAdmin: boolean }) {
         {/* DETAIL — same merge-flow as the Entities tab, so you can merge from here. */}
         <GlassCard className="flex max-h-[calc(100vh-250px)] flex-col p-[18px]">
           {selected ? (
-            <EntityDetail key={selected.id} entity={{ name: selected.name, type: selected.entity_type }} inDict isStop={stopSet.has(selected.name.toLowerCase())} />
+            <EntityDetail
+              key={selected.id}
+              entity={{ name: selected.name, type: selected.entity_type }}
+              inDict
+              isStop={stopSet.has(selected.name.toLowerCase())}
+            />
           ) : (
-            <div className="grid h-full place-items-center px-6 text-center font-mono text-[12px] text-ink-3">{t('ont.dictSelectPrompt')}</div>
+            <div className="grid h-full place-items-center px-6 text-center font-mono text-[12px] text-ink-3">
+              {t('ont.dictSelectPrompt')}
+            </div>
           )}
         </GlassCard>
       </div>
@@ -1078,7 +1422,12 @@ export function OntologyConsole() {
           <h1 className="font-mono text-[19px] font-medium tracking-[0.01em] text-ink-1">{t('ont.title')}</h1>
           <p className="mt-1.5 text-[12.5px] text-ink-3">{t('ont.subtitle')}</p>
         </div>
-        <div role="tablist" aria-label={t('ont.title')} className="flex gap-0.5 rounded-md p-0.5" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+        <div
+          role="tablist"
+          aria-label={t('ont.title')}
+          className="flex gap-0.5 rounded-md p-0.5"
+          style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+        >
           {(['entities', 'predicates', 'aliases', 'dictionary'] as const).map((tb) => (
             <button
               key={tb}

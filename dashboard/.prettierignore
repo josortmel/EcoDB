@@ -1,0 +1,12 @@
+# #1479: lo que prettier no toca. node_modules ya lo ignora solo.
+dist/
+dist-electron/
+release/
+build/
+Reports/
+*.log
+# generado (el volcado de la API): se reescribe al regenerarlo
+eco_openapi.json
+# npm los reescribe a su manera: si prettier también, cada npm install deja un diff.
+package.json
+package-lock.json

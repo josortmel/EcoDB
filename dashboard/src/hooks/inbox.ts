@@ -32,7 +32,17 @@ export function useAliasCandidates(limit: number, status: AliasStatus = 'pending
 export function useReviewAliasCandidate() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, status, merge, reverse }: { id: number; status: 'approved' | 'rejected'; merge?: boolean; reverse?: boolean }) => {
+    mutationFn: ({
+      id,
+      status,
+      merge,
+      reverse,
+    }: {
+      id: number;
+      status: 'approved' | 'rejected';
+      merge?: boolean;
+      reverse?: boolean;
+    }) => {
       assertNodeId(id); // defense-in-depth: id flows into the URL (adv-seg OBS-2)
       const body: { status: string; merge?: boolean; reverse?: boolean } = { status };
       if (merge != null) body.merge = merge;

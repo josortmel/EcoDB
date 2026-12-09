@@ -1,7 +1,17 @@
 import { useTranslation } from 'react-i18next';
 import type { GNode } from './graphTypes';
 
-function MenuItem({ label, onClick, disabled, danger }: { label: string; onClick: () => void; disabled?: boolean; danger?: boolean }) {
+function MenuItem({
+  label,
+  onClick,
+  disabled,
+  danger,
+}: {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  danger?: boolean;
+}) {
   return (
     <button
       type="button"
@@ -36,11 +46,25 @@ export function GraphContextMenu(props: GraphContextMenuProps) {
   const { menu, size, isAdmin, mergeTarget, expanding, hasSelection, onClose } = props;
   return (
     <>
-      <div className="absolute inset-0 z-20" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
+      <div
+        className="absolute inset-0 z-20"
+        onClick={onClose}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
+      />
       <div
         className="absolute z-30 min-w-[150px] overflow-hidden rounded-md py-1"
         data-testid="gph-ctxmenu"
-        style={{ left: Math.min(menu.x, size.w - 170), top: Math.min(menu.y, size.h - 180), background: 'var(--card-bg)', backdropFilter: 'blur(22px) saturate(1.3)', WebkitBackdropFilter: 'blur(22px) saturate(1.3)', boxShadow: 'inset 0 0 0 1px var(--card-edge), 0 12px 30px -12px rgba(0,0,0,0.6)' }}
+        style={{
+          left: Math.min(menu.x, size.w - 170),
+          top: Math.min(menu.y, size.h - 180),
+          background: 'var(--card-bg)',
+          backdropFilter: 'blur(22px) saturate(1.3)',
+          WebkitBackdropFilter: 'blur(22px) saturate(1.3)',
+          boxShadow: 'inset 0 0 0 1px var(--card-edge), 0 12px 30px -12px rgba(0,0,0,0.6)',
+        }}
       >
         {menu.node ? (
           <>

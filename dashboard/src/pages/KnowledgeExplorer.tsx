@@ -10,7 +10,15 @@ import { useViewStore } from '../stores/view';
 import { useSearch, useRecentMemories, useWorkspaces, useProjects } from '../hooks/search';
 import { useAgentStats } from '../hooks/stats';
 import { useDocumentChunks, useDocumentDetail } from '../hooks/documents';
-import type { SearchResult, RecentMemory, SearchRequest, AgentStat, Workspace, Project, DocumentChunk } from '../types/api';
+import type {
+  SearchResult,
+  RecentMemory,
+  SearchRequest,
+  AgentStat,
+  Workspace,
+  Project,
+  DocumentChunk,
+} from '../types/api';
 
 const TYPES = ['decision', 'tecnico', 'momento', 'observacion', 'referencia'] as const;
 const TYPE_COLOR: Record<string, string> = {
@@ -46,7 +54,17 @@ const recentToRow = (r: RecentMemory): MemoryDetail => ({
   stale: r.staleness === 'stale',
 });
 
-function Chip({ active, onClick, title, children }: { active: boolean; onClick: () => void; title?: string; children: React.ReactNode }) {
+function Chip({
+  active,
+  onClick,
+  title,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  title?: string;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
@@ -55,7 +73,9 @@ function Chip({ active, onClick, title, children }: { active: boolean; onClick: 
       className={`flex items-center gap-1.5 rounded-[20px] px-2.5 py-1.5 font-mono text-[10.5px] transition-colors ${active ? 'text-accent' : 'text-ink-3 hover:text-ink-1'}`}
       style={{
         background: active ? 'color-mix(in srgb, var(--accent) 13%, transparent)' : 'var(--inset)',
-        boxShadow: active ? 'inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)' : 'inset 0 0 0 1px var(--card-hairline)',
+        boxShadow: active
+          ? 'inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)'
+          : 'inset 0 0 0 1px var(--card-hairline)',
       }}
     >
       {children}
@@ -106,7 +126,15 @@ function ScopeSelect({
   );
 }
 
-function TagsFilter({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (t: string) => void; onRemove: (t: string) => void }) {
+function TagsFilter({
+  tags,
+  onAdd,
+  onRemove,
+}: {
+  tags: string[];
+  onAdd: (t: string) => void;
+  onRemove: (t: string) => void;
+}) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState('');
   const [focused, setFocused] = useState(false);
@@ -122,17 +150,27 @@ function TagsFilter({ tags, onAdd, onRemove }: { tags: string[]; onAdd: (t: stri
         className="flex flex-wrap items-center gap-1.5 rounded-[7px] px-2 py-1.5"
         style={{
           background: 'var(--inset)',
-          boxShadow: focused ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)' : 'inset 0 0 0 1px var(--card-hairline)',
+          boxShadow: focused
+            ? 'inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(245,99,30,0.16)'
+            : 'inset 0 0 0 1px var(--card-hairline)',
         }}
       >
         {tags.map((tag) => (
           <span
             key={tag}
             className="flex items-center gap-1 rounded-sm px-1.5 py-0.5 font-mono text-[10px] text-accent"
-            style={{ background: 'color-mix(in srgb, var(--accent) 13%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)' }}
+            style={{
+              background: 'color-mix(in srgb, var(--accent) 13%, transparent)',
+              boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)',
+            }}
           >
             {tag}
-            <button type="button" onClick={() => onRemove(tag)} aria-label={t('exp.adv.removeTag', { tag })} className="text-accent/70 hover:text-accent">
+            <button
+              type="button"
+              onClick={() => onRemove(tag)}
+              aria-label={t('exp.adv.removeTag', { tag })}
+              className="text-accent/70 hover:text-accent"
+            >
               ×
             </button>
           </span>
@@ -187,7 +225,11 @@ function DocRow({ r, query, onOpen }: { r: SearchResult; query: string; onOpen: 
           <span>·</span>
           <span>{day(r.created_at)}</span>
           {r.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="rounded-sm px-1.5 py-0.5 text-[9.5px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+            <span
+              key={tag}
+              className="rounded-sm px-1.5 py-0.5 text-[9.5px] text-ink-2"
+              style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+            >
               {tag}
             </span>
           ))}
@@ -201,7 +243,11 @@ function Shimmer() {
   return (
     <div className="flex flex-col gap-3 p-3">
       {[0, 1, 2, 3].map((i) => (
-        <span key={i} className="h-[14px] animate-pulse rounded-sm" style={{ background: 'var(--inset)', width: `${88 - i * 8}%` }} />
+        <span
+          key={i}
+          className="h-[14px] animate-pulse rounded-sm"
+          style={{ background: 'var(--inset)', width: `${88 - i * 8}%` }}
+        />
       ))}
     </div>
   );
@@ -219,14 +265,29 @@ function DocPreviewModal({ docId, onClose }: { docId: string; onClose: () => voi
   }, [onClose]);
   const list = asArray<DocumentChunk>(chunks.data?.chunks);
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center p-6" style={{ background: 'rgba(8,10,14,0.52)' }} onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 grid place-items-center p-6"
+      style={{ background: 'rgba(8,10,14,0.52)' }}
+      onClick={onClose}
+    >
       <GlassCard className="flex max-h-[80vh] w-full max-w-2xl flex-col p-0">
-        <div className="flex items-center justify-between gap-4 border-b border-[var(--card-hairline)] px-5 py-3.5" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="flex items-center justify-between gap-4 border-b border-[var(--card-hairline)] px-5 py-3.5"
+          onClick={(e) => e.stopPropagation()}
+        >
           <div className="min-w-0">
-            <h2 className="truncate font-mono text-[14px] text-ink-1">{detail.data?.filename ?? t('exp.preview.title')}</h2>
-            <p className="mt-0.5 font-mono text-[10.5px] text-ink-3">{t('exp.preview.chunks', { n: chunks.data?.total_chunks ?? list.length })}</p>
+            <h2 className="truncate font-mono text-[14px] text-ink-1">
+              {detail.data?.filename ?? t('exp.preview.title')}
+            </h2>
+            <p className="mt-0.5 font-mono text-[10.5px] text-ink-3">
+              {t('exp.preview.chunks', { n: chunks.data?.total_chunks ?? list.length })}
+            </p>
           </div>
-          <button type="button" onClick={onClose} className="flex-none font-mono text-[12px] text-ink-2 hover:text-ink-1">
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex-none font-mono text-[12px] text-ink-2 hover:text-ink-1"
+          >
             {t('exp.preview.close')}
           </button>
         </div>
@@ -240,7 +301,11 @@ function DocPreviewModal({ docId, onClose }: { docId: string; onClose: () => voi
           ) : (
             list.map((c) => (
               <div key={c.chunk_index} className="border-b border-[var(--card-hairline)] py-3 last:border-0">
-                {c.section_path && <span className="mb-1 block font-mono text-[9.5px] text-ink-3">{t('exp.preview.section', { path: c.section_path })}</span>}
+                {c.section_path && (
+                  <span className="mb-1 block font-mono text-[9.5px] text-ink-3">
+                    {t('exp.preview.section', { path: c.section_path })}
+                  </span>
+                )}
                 <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-1">{c.content}</p>
               </div>
             ))
@@ -255,7 +320,9 @@ export function KnowledgeExplorer() {
   const { t } = useTranslation();
   // ⌘K can hand off a query (e.g. a document result) — seed the initial state
   // from it, then consume so a later manual nav doesn't re-apply it (BC2).
-  const [tab, setTab] = useState<'memories' | 'documents'>(() => useViewStore.getState().explorerSeed?.tab ?? 'memories');
+  const [tab, setTab] = useState<'memories' | 'documents'>(
+    () => useViewStore.getState().explorerSeed?.tab ?? 'memories',
+  );
   const [q, setQ] = useState(() => useViewStore.getState().explorerSeed?.query ?? '');
   // Client-side refinements (operate on the fetched set).
   const [fType, setFType] = useState<string | null>(null);
@@ -308,21 +375,30 @@ export function KnowledgeExplorer() {
   }, [tab, searching, results, recentQ.data]);
 
   const filteredMem = useMemo(
-    () => memRows.filter((r) => (!fType || r.type === fType) && (!fStale || r.stale) && (!fVis || r.visibility === fVis)),
+    () =>
+      memRows.filter((r) => (!fType || r.type === fType) && (!fStale || r.stale) && (!fVis || r.visibility === fVis)),
     [memRows, fType, fStale, fVis],
   );
 
   const showDocs = tab === 'documents' || (tab === 'memories' && inclDocs && searching);
-  const visibleCount = tab === 'documents' ? docResults.length : filteredMem.length + (showDocs ? docResults.length : 0);
+  const visibleCount =
+    tab === 'documents' ? docResults.length : filteredMem.length + (showDocs ? docResults.length : 0);
 
   const source = searching ? searchQ : recentQ;
   const loading = searching ? searchQ.isPending : tab === 'memories' && recentQ.isPending;
   const error = searching ? searchQ.isError : tab === 'memories' && recentQ.isError;
   const empty = filteredMem.length === 0 && (!showDocs || docResults.length === 0);
-  const emptyLabel = tab === 'documents' ? (searching ? t('exp.emptyDocSearch') : t('exp.emptyDocuments')) : t('exp.emptyMemories');
+  const emptyLabel =
+    tab === 'documents' ? (searching ? t('exp.emptyDocSearch') : t('exp.emptyDocuments')) : t('exp.emptyMemories');
 
   const scopeCount =
-    (fAgent ? 1 : 0) + (fTags.length ? 1 : 0) + (fWs ? 1 : 0) + (fProj ? 1 : 0) + (ultra ? 1 : 0) + (limit !== 20 ? 1 : 0) + (!inclDocs ? 1 : 0);
+    (fAgent ? 1 : 0) +
+    (fTags.length ? 1 : 0) +
+    (fWs ? 1 : 0) +
+    (fProj ? 1 : 0) +
+    (ultra ? 1 : 0) +
+    (limit !== 20 ? 1 : 0) +
+    (!inclDocs ? 1 : 0);
   const closePreview = useCallback(() => setPreviewDocId(null), []);
   const resetScope = () => {
     setFAgent('');
@@ -334,9 +410,18 @@ export function KnowledgeExplorer() {
     setInclDocs(true);
   };
 
-  const agentOptions = useMemo(() => asArray<AgentStat>(agentsQ.data?.agents).map((a) => ({ value: a.identifier, label: a.identifier })), [agentsQ.data]);
-  const wsOptions = useMemo(() => asArray<Workspace>(workspacesQ.data?.items).map((w) => ({ value: String(w.id), label: w.name })), [workspacesQ.data]);
-  const projOptions = useMemo(() => asArray<Project>(projectsQ.data?.items).map((p) => ({ value: String(p.id), label: p.name })), [projectsQ.data]);
+  const agentOptions = useMemo(
+    () => asArray<AgentStat>(agentsQ.data?.agents).map((a) => ({ value: a.identifier, label: a.identifier })),
+    [agentsQ.data],
+  );
+  const wsOptions = useMemo(
+    () => asArray<Workspace>(workspacesQ.data?.items).map((w) => ({ value: String(w.id), label: w.name })),
+    [workspacesQ.data],
+  );
+  const projOptions = useMemo(
+    () => asArray<Project>(projectsQ.data?.items).map((p) => ({ value: String(p.id), label: p.name })),
+    [projectsQ.data],
+  );
 
   return (
     <>
@@ -345,7 +430,10 @@ export function KnowledgeExplorer() {
           <h1 className="font-mono text-[19px] font-medium tracking-[0.01em] text-ink-1">{t('exp.title')}</h1>
           <p className="mt-1.5 text-[12.5px] text-ink-3">{t('exp.subtitle')}</p>
         </div>
-        <div className="flex gap-0.5 rounded-md p-0.5" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+        <div
+          className="flex gap-0.5 rounded-md p-0.5"
+          style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+        >
           {(['memories', 'documents'] as const).map((tb) => (
             <button
               key={tb}
@@ -397,18 +485,30 @@ export function KnowledgeExplorer() {
         </div>
 
         {advOpen && (
-          <div className="mt-3 flex flex-col gap-3 rounded-md p-3" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+          <div
+            className="mt-3 flex flex-col gap-3 rounded-md p-3"
+            style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+          >
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">{t('exp.adv.limit')}</span>
-                <div className="flex gap-0.5 rounded-[7px] p-0.5" style={{ background: 'var(--card-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-3">
+                  {t('exp.adv.limit')}
+                </span>
+                <div
+                  className="flex gap-0.5 rounded-[7px] p-0.5"
+                  style={{ background: 'var(--card-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+                >
                   {LIMITS.map((n) => (
                     <button
                       key={n}
                       type="button"
                       onClick={() => setLimit(n)}
                       className={`rounded-[5px] px-2 py-0.5 font-mono text-[10.5px] ${limit === n ? 'text-ink-1' : 'text-ink-3'}`}
-                      style={limit === n ? { background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' } : undefined}
+                      style={
+                        limit === n
+                          ? { background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }
+                          : undefined
+                      }
                     >
                       {n}
                     </button>
@@ -422,13 +522,23 @@ export function KnowledgeExplorer() {
                 {t('exp.adv.docs')}
               </Chip>
               {scopeCount > 0 && (
-                <button type="button" onClick={resetScope} className="ml-auto font-mono text-[10.5px] text-ink-3 hover:text-ink-1">
+                <button
+                  type="button"
+                  onClick={resetScope}
+                  className="ml-auto font-mono text-[10.5px] text-ink-3 hover:text-ink-1"
+                >
                   {t('exp.adv.reset')}
                 </button>
               )}
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <ScopeSelect label={t('exp.adv.author')} value={fAgent} onChange={setFAgent} options={agentOptions} anyLabel={t('exp.adv.any')} />
+              <ScopeSelect
+                label={t('exp.adv.author')}
+                value={fAgent}
+                onChange={setFAgent}
+                options={agentOptions}
+                anyLabel={t('exp.adv.any')}
+              />
               <ScopeSelect
                 label={t('exp.adv.workspace')}
                 value={fWs}
@@ -439,8 +549,18 @@ export function KnowledgeExplorer() {
                 options={wsOptions}
                 anyLabel={t('exp.adv.any')}
               />
-              <ScopeSelect label={t('exp.adv.project')} value={fProj} onChange={setFProj} options={projOptions} anyLabel={t('exp.adv.any')} />
-              <TagsFilter tags={fTags} onAdd={(tg) => setFTags((s) => [...s, tg])} onRemove={(tg) => setFTags((s) => s.filter((x) => x !== tg))} />
+              <ScopeSelect
+                label={t('exp.adv.project')}
+                value={fProj}
+                onChange={setFProj}
+                options={projOptions}
+                anyLabel={t('exp.adv.any')}
+              />
+              <TagsFilter
+                tags={fTags}
+                onAdd={(tg) => setFTags((s) => [...s, tg])}
+                onRemove={(tg) => setFTags((s) => s.filter((x) => x !== tg))}
+              />
             </div>
           </div>
         )}
@@ -455,9 +575,16 @@ export function KnowledgeExplorer() {
             <Shimmer />
           ) : error ? (
             <div className="flex flex-col items-center gap-2 py-8 text-center">
-              <span className="h-[7px] w-[7px] rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }} />
+              <span
+                className="h-[7px] w-[7px] rounded-full"
+                style={{ background: 'var(--red)', boxShadow: '0 0 6px rgba(222,70,48,0.5)' }}
+              />
               <span className="font-mono text-[12px] text-ink-2">{t('exp.error')}</span>
-              <button type="button" onClick={() => void source.refetch()} className="font-mono text-[12px] text-ink-1 underline underline-offset-2">
+              <button
+                type="button"
+                onClick={() => void source.refetch()}
+                className="font-mono text-[12px] text-ink-1 underline underline-offset-2"
+              >
                 {t('exp.retry')}
               </button>
             </div>

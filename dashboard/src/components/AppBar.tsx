@@ -16,9 +16,14 @@ function NewMemoryButton() {
       onClick={openCompose}
       data-testid="new-memory"
       className="flex h-11 flex-none items-center gap-2 rounded-md px-3.5 font-body text-[12.5px] font-semibold text-white transition-[filter] hover:brightness-105"
-      style={{ background: 'var(--btn-primary)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45)' }}
+      style={{
+        background: 'var(--btn-primary)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(150,62,32,0.45)',
+      }}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={15} height={15}><path d="M12 5v14M5 12h14" strokeLinecap="round" /></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={15} height={15}>
+        <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+      </svg>
       {t('tpl.title')}
     </button>
   );
@@ -67,7 +72,9 @@ function GlobalSearch() {
       <span className="flex-none text-ink-3">
         <SearchIcon />
       </span>
-      <span className="min-w-0 flex-1 truncate font-body text-[13.5px] text-ink-3">{t('appbar.searchPlaceholder')}</span>
+      <span className="min-w-0 flex-1 truncate font-body text-[13.5px] text-ink-3">
+        {t('appbar.searchPlaceholder')}
+      </span>
       <span
         className="flex-none rounded-md px-[7px] py-[3px] font-mono text-[10.5px] text-ink-3"
         style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}

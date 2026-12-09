@@ -55,7 +55,9 @@ export function useSaveEntity() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, body }: { id?: number; body: DictEntityInput }) =>
-      id == null ? apiPost<DictEntity>('/admin/entity-dictionary', body) : apiPut<DictEntity>(`/admin/entity-dictionary/${id}`, body),
+      id == null
+        ? apiPost<DictEntity>('/admin/entity-dictionary', body)
+        : apiPut<DictEntity>(`/admin/entity-dictionary/${id}`, body),
     onSuccess: () => void qc.invalidateQueries({ queryKey: DICT_KEY }),
   });
 }
@@ -100,7 +102,14 @@ export function useGraphVocabulary(enabled = true) {
 // The list comes from graph-vocabulary, which returns state + cluster per
 // predicate, so an edit pre-fills the current state.
 export type PredicateState = 'experimental' | 'candidate' | 'approved' | 'deprecated' | 'archived' | 'forbidden';
-export const PREDICATE_STATES: PredicateState[] = ['experimental', 'candidate', 'approved', 'deprecated', 'archived', 'forbidden'];
+export const PREDICATE_STATES: PredicateState[] = [
+  'experimental',
+  'candidate',
+  'approved',
+  'deprecated',
+  'archived',
+  'forbidden',
+];
 
 export interface PredicateInput {
   name: string;
@@ -119,8 +128,13 @@ export function useCreatePredicate() {
 export function useUpdatePredicate() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ name, body }: { name: string; body: { description?: string; cluster?: string; state?: PredicateState } }) =>
-      apiPut<unknown>(`/admin/predicates/${encodeURIComponent(name)}`, body),
+    mutationFn: ({
+      name,
+      body,
+    }: {
+      name: string;
+      body: { description?: string; cluster?: string; state?: PredicateState };
+    }) => apiPut<unknown>(`/admin/predicates/${encodeURIComponent(name)}`, body),
     onSuccess: () => void qc.invalidateQueries({ queryKey: VOCAB_KEY }),
   });
 }

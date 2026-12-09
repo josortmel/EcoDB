@@ -99,7 +99,13 @@
     z-index: 3;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(150deg, var(--card-edge) 0%, transparent 14%, transparent 86%, var(--card-edge-lo) 100%);
+    background: linear-gradient(
+      150deg,
+      var(--card-edge) 0%,
+      transparent 14%,
+      transparent 86%,
+      var(--card-edge-lo) 100%
+    );
     opacity: 0.5;
   }
   /* Cursor-tracked specular — gated on hover (opacity 0 at rest) and halved in

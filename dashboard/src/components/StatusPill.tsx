@@ -46,7 +46,10 @@ export function StatusPill() {
       className="inline-flex items-center gap-[9px] rounded-[20px] px-3 py-1.5 font-mono text-[11px] text-ink-2"
       style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
     >
-      <span className="h-[7px] w-[7px] flex-none rounded-full" style={{ background: dotColor, boxShadow: glow ? `0 0 6px ${dotColor}` : undefined }} />
+      <span
+        className="h-[7px] w-[7px] flex-none rounded-full"
+        style={{ background: dotColor, boxShadow: glow ? `0 0 6px ${dotColor}` : undefined }}
+      />
       <span>{label}</span>
       {showLatency && (
         <>

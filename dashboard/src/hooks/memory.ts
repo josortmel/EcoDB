@@ -3,8 +3,17 @@ import { apiPut, apiPost, apiDelete } from '../lib/api';
 import { assertUuid } from '../lib/assertUuid';
 
 export type Staleness = 'active' | 'stale' | 'dormant' | 'archived';
-export type MemoryType = 'momento' | 'decision' | 'acuerdo' | 'tecnico' | 'descubrimiento' | 'observacion' | 'referencia';
-export const MEMORY_TYPES: MemoryType[] = ['momento', 'decision', 'acuerdo', 'tecnico', 'descubrimiento', 'observacion', 'referencia'];
+export type MemoryType =
+  'momento' | 'decision' | 'acuerdo' | 'tecnico' | 'descubrimiento' | 'observacion' | 'referencia';
+export const MEMORY_TYPES: MemoryType[] = [
+  'momento',
+  'decision',
+  'acuerdo',
+  'tecnico',
+  'descubrimiento',
+  'observacion',
+  'referencia',
+];
 export type Visibility = 'public' | 'private';
 
 // POST /memories/preview (GLiNER dry-run, 10/min) — entities + suggested triples.
@@ -43,7 +52,13 @@ export function useCreateMemory() {
     // MemoryCreate requires workspace_id + project_id (the guide omitted them) —
     // default to the general/system pair the MCP save_memory uses, so dashboard
     // memories land alongside the agents'. content_type defaults to 'text'.
-    mutationFn: (body: CreateMemoryInput) => apiPost<{ memory_id?: string; id?: string }>('/memories', { workspace_id: 1, project_id: 1, content_type: 'text', ...body }),
+    mutationFn: (body: CreateMemoryInput) =>
+      apiPost<{ memory_id?: string; id?: string }>('/memories', {
+        workspace_id: 1,
+        project_id: 1,
+        content_type: 'text',
+        ...body,
+      }),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['stats', 'memories'] });
       void qc.invalidateQueries({ queryKey: ['memories', 'recent'] });
@@ -99,7 +114,9 @@ export function useUpdateStaleness() {
   return useMutation({
     mutationFn: ({ id, staleness }: { id: string; staleness: Staleness }) => {
       assertUuid(id);
-      return apiPut<{ memory_id: string; staleness: string }>(`/memories/${encodeURIComponent(id)}/staleness`, { staleness });
+      return apiPut<{ memory_id: string; staleness: string }>(`/memories/${encodeURIComponent(id)}/staleness`, {
+        staleness,
+      });
     },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['memories', 'recent'] });

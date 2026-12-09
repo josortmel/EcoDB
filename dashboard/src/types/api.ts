@@ -84,7 +84,8 @@ export interface RecentMemoriesResponse {
 }
 
 // ── Attention inbox (GET /admin/attention-inbox/*) ──
-export type InboxClass = 'stale_memories' | 'pending_alias_candidates' | 'unconfirmed_relations' | 'low_trust_documents';
+export type InboxClass =
+  'stale_memories' | 'pending_alias_candidates' | 'unconfirmed_relations' | 'low_trust_documents';
 
 export interface InboxSummary {
   classes: Record<InboxClass, number>;

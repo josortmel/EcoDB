@@ -35,7 +35,10 @@ export function RunRow({ run }: { run: CellRun }) {
       <tr className="border-b border-[var(--card-hairline)] last:border-0">
         <td className={`${td} font-mono text-[10.5px] text-ink-3`}>{run.id.slice(0, 8)}</td>
         <td className={td}>
-          <span className="rounded-sm px-1.5 py-0.5 font-mono text-[9.5px] text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+          <span
+            className="rounded-sm px-1.5 py-0.5 font-mono text-[9.5px] text-ink-2"
+            style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+          >
             {run.cell_type}
           </span>
         </td>
@@ -50,12 +53,21 @@ export function RunRow({ run }: { run: CellRun }) {
             {run.status}
           </span>
         </td>
-        <td className={`${td} font-mono text-[10.5px] tabular-nums text-ink-3`}>{duration ?? t('ma.telemetry.running')}</td>
+        <td className={`${td} font-mono text-[10.5px] tabular-nums text-ink-3`}>
+          {duration ?? t('ma.telemetry.running')}
+        </td>
         <td className={`${td} font-mono text-[10.5px] tabular-nums text-ink-2`}>{run.items_created}</td>
         <td className={`${td} font-mono text-[10.5px] tabular-nums`}>
           {errors.length > 0 ? (
-            <button type="button" onClick={() => setOpen((o) => !o)} className="inline-flex items-center gap-1 text-ink-2 underline-offset-2 hover:underline">
-              <span className="h-[6px] w-[6px] flex-none rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 5px rgba(222,70,48,0.5)' }} />
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              className="inline-flex items-center gap-1 text-ink-2 underline-offset-2 hover:underline"
+            >
+              <span
+                className="h-[6px] w-[6px] flex-none rounded-full"
+                style={{ background: 'var(--red)', boxShadow: '0 0 5px rgba(222,70,48,0.5)' }}
+              />
               {errors.length}
             </button>
           ) : (
@@ -66,7 +78,10 @@ export function RunRow({ run }: { run: CellRun }) {
       {open && errors.length > 0 && (
         <tr>
           <td colSpan={8} className="px-3 pb-3">
-            <pre className="overflow-x-auto whitespace-pre-wrap rounded-md p-2.5 font-mono text-[10.5px] leading-relaxed text-ink-2" style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}>
+            <pre
+              className="overflow-x-auto whitespace-pre-wrap rounded-md p-2.5 font-mono text-[10.5px] leading-relaxed text-ink-2"
+              style={{ background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }}
+            >
               {errors
                 .map((e) => {
                   const s = typeof e === 'string' ? e : JSON.stringify(e, null, 2);

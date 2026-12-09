@@ -52,17 +52,27 @@ export function SearchField({ value, onChange, placeholder, resultCount, loading
         data-testid="explorer-search"
         className="min-w-0 flex-1 border-none bg-transparent font-body text-[13.5px] text-ink-1 outline-none placeholder:text-ink-3"
       />
-      {loading && <span className="h-3.5 w-3.5 flex-none animate-spin rounded-full border-2 border-ink-3 border-t-transparent" />}
+      {loading && (
+        <span className="h-3.5 w-3.5 flex-none animate-spin rounded-full border-2 border-ink-3 border-t-transparent" />
+      )}
       {value && resultCount != null && !loading && (
         <span
           className="flex-none rounded-[20px] px-[7px] py-0.5 font-mono text-[10px] font-semibold text-ink-1"
-          style={{ background: 'color-mix(in srgb, var(--accent) 18%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)' }}
+          style={{
+            background: 'color-mix(in srgb, var(--accent) 18%, transparent)',
+            boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)',
+          }}
         >
           {resultCount}
         </span>
       )}
       {value ? (
-        <button type="button" onClick={() => onChange('')} aria-label={clearLabel} className="flex-none text-ink-3 transition-colors hover:text-ink-1">
+        <button
+          type="button"
+          onClick={() => onChange('')}
+          aria-label={clearLabel}
+          className="flex-none text-ink-3 transition-colors hover:text-ink-1"
+        >
           <XIcon />
         </button>
       ) : (

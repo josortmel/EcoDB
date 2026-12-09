@@ -2,15 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type ViewId =
-  | 'command'
-  | 'explorer'
-  | 'graph'
-  | 'decisions'
-  | 'ingestion'
-  | 'ontology'
-  | 'memory-agent'
-  | 'settings'
-  | 'insights';
+  'command' | 'explorer' | 'graph' | 'decisions' | 'ingestion' | 'ontology' | 'memory-agent' | 'settings' | 'insights';
 
 export type Density = 'comfortable' | 'compact';
 

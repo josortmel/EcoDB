@@ -81,7 +81,11 @@ function Shimmer() {
   return (
     <div className="flex flex-col gap-2.5 p-3">
       {[0, 1, 2, 3, 4].map((i) => (
-        <span key={i} className="h-[14px] animate-pulse rounded-sm" style={{ background: 'var(--inset)', width: `${90 - i * 9}%` }} />
+        <span
+          key={i}
+          className="h-[14px] animate-pulse rounded-sm"
+          style={{ background: 'var(--inset)', width: `${90 - i * 9}%` }}
+        />
       ))}
     </div>
   );
@@ -165,7 +169,9 @@ function PaletteInner({ onClose }: { onClose: () => void }) {
   // Trap Tab within the palette while open.
   const onTrapKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key !== 'Tab' || !panelRef.current) return;
-    const f = panelRef.current.querySelectorAll<HTMLElement>('input, button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    const f = panelRef.current.querySelectorAll<HTMLElement>(
+      'input, button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
     if (f.length === 0) return;
     const first = f[0];
     const last = f[f.length - 1];
@@ -233,7 +239,13 @@ function PaletteInner({ onClose }: { onClose: () => void }) {
           </kbd>
         </div>
 
-        <div ref={listRef} id="cmdk-listbox" role="listbox" aria-label={t('cmdk.title')} className="min-h-0 flex-1 overflow-y-auto p-1.5">
+        <div
+          ref={listRef}
+          id="cmdk-listbox"
+          role="listbox"
+          aria-label={t('cmdk.title')}
+          className="min-h-0 flex-1 overflow-y-auto p-1.5"
+        >
           {!searching ? (
             <Hint>{t('cmdk.idle')}</Hint>
           ) : loading ? (
@@ -255,13 +267,19 @@ function PaletteInner({ onClose }: { onClose: () => void }) {
                   onMouseEnter={() => setSel(i)}
                   onClick={() => activate(r)}
                   className="grid w-full grid-cols-[18px_1fr_auto] items-center gap-3 rounded-md px-3 py-2.5 text-left"
-                  style={i === sel ? { background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' } : undefined}
+                  style={
+                    i === sel
+                      ? { background: 'var(--inset)', boxShadow: 'inset 0 0 0 1px var(--card-hairline)' }
+                      : undefined
+                  }
                 >
                   <span className="grid h-[18px] place-items-center">
                     <KindIcon kind={kind} />
                   </span>
                   <span className="min-w-0">
-                    <span className="line-clamp-1 block text-[13px] leading-snug text-ink-1">{highlight(r.content, debounced)}</span>
+                    <span className="line-clamp-1 block text-[13px] leading-snug text-ink-1">
+                      {highlight(r.content, debounced)}
+                    </span>
                     <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-ink-3">
                       <span style={{ color: KIND_COLOR[kind] }}>{t(`cmdk.kind.${kind}`)}</span>
                       <span>·</span>
@@ -281,7 +299,9 @@ function PaletteInner({ onClose }: { onClose: () => void }) {
           <Hk keys="↑↓" label={t('cmdk.nav')} />
           <Hk keys="↵" label={t('cmdk.open')} />
           <Hk keys="esc" label={t('cmdk.close')} />
-          {searching && results.length > 0 && <span className="ml-auto">{t('cmdk.count', { count: results.length })}</span>}
+          {searching && results.length > 0 && (
+            <span className="ml-auto">{t('cmdk.count', { count: results.length })}</span>
+          )}
         </div>
       </div>
     </div>

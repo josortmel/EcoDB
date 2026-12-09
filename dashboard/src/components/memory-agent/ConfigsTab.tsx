@@ -8,7 +8,15 @@ import { TemplatesSection } from './TemplatesSection';
 import { AgentConfigRow } from './AgentConfigRow';
 import { CreateAgentModal } from './CreateAgentModal';
 import { ConfigEditModal } from './ConfigEditModal';
-import { useAgents, useProviders, useCellTemplates, type AgentSummary, type CellTaskConfig, type ProviderKey, type PromptTemplate } from '../../hooks/useMemoryAgent';
+import {
+  useAgents,
+  useProviders,
+  useCellTemplates,
+  type AgentSummary,
+  type CellTaskConfig,
+  type ProviderKey,
+  type PromptTemplate,
+} from '../../hooks/useMemoryAgent';
 
 type ConfigModal = { config: CellTaskConfig | null; presetAgent?: string };
 
@@ -32,8 +40,28 @@ export function ConfigsTab() {
   const headerControl = useMemo(
     () => (
       <div className="flex gap-2">
-        <button type="button" onClick={() => setConfigModal({ config: null })} className="rounded-btn px-3 py-1.5 font-body text-[12px] text-ink-1" style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}>{t('ma.configs.config.newConfig')}</button>
-        <button type="button" onClick={() => setCreatingAgent(true)} className="rounded-btn px-3 py-1.5 font-body text-[12px] text-ink-1" style={{ background: 'var(--field-bg)', boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)' }}>{t('ma.configs.agents.create')}</button>
+        <button
+          type="button"
+          onClick={() => setConfigModal({ config: null })}
+          className="rounded-btn px-3 py-1.5 font-body text-[12px] text-ink-1"
+          style={{
+            background: 'var(--field-bg)',
+            boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+          }}
+        >
+          {t('ma.configs.config.newConfig')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setCreatingAgent(true)}
+          className="rounded-btn px-3 py-1.5 font-body text-[12px] text-ink-1"
+          style={{
+            background: 'var(--field-bg)',
+            boxShadow: 'inset 0 1px 0 var(--card-edge), inset 0 0 0 1px var(--card-hairline)',
+          }}
+        >
+          {t('ma.configs.agents.create')}
+        </button>
       </div>
     ),
     [t],
@@ -45,7 +73,13 @@ export function ConfigsTab() {
       <TemplatesSection />
 
       <Panel title={t('ma.configs.agents.title')} accent={MA_ACCENT} control={headerControl} className="flex-none">
-        <PanelState loading={agentsQ.isPending} error={agentsQ.isError} onRetry={() => void agentsQ.refetch()} empty={!agentsQ.isPending && agents.length === 0} emptyLabel={t('ma.configs.agents.empty')}>
+        <PanelState
+          loading={agentsQ.isPending}
+          error={agentsQ.isError}
+          onRetry={() => void agentsQ.refetch()}
+          empty={!agentsQ.isPending && agents.length === 0}
+          emptyLabel={t('ma.configs.agents.empty')}
+        >
           <div className="flex flex-col gap-2.5">
             {agents.map((a) => (
               <AgentConfigRow

@@ -73,7 +73,11 @@ describe('auth store routing', () => {
   it('connect: network during validation → error network, key kept', async () => {
     const clearApiKey = vi.fn(async () => {});
     setBridge(
-      bridge({ setApiKey: async () => true, fetch: async () => ({ ok: false, status: 0, data: null, error: 'network' }), clearApiKey }),
+      bridge({
+        setApiKey: async () => true,
+        fetch: async () => ({ ok: false, status: 0, data: null, error: 'network' }),
+        clearApiKey,
+      }),
     );
     await useAuthStore.getState().connect('a-key');
     expect(useAuthStore.getState().error).toBe('network');
@@ -82,7 +86,9 @@ describe('auth store routing', () => {
 
   it('connect: 401 → error invalid, key cleared, stays unauthenticated', async () => {
     const clearApiKey = vi.fn(async () => {});
-    setBridge(bridge({ setApiKey: async () => true, fetch: async () => ({ ok: false, status: 401, data: null }), clearApiKey }));
+    setBridge(
+      bridge({ setApiKey: async () => true, fetch: async () => ({ ok: false, status: 401, data: null }), clearApiKey }),
+    );
     await useAuthStore.getState().connect('a-key');
     expect(useAuthStore.getState().error).toBe('invalid');
     expect(useAuthStore.getState().status).not.toBe('authenticated');
